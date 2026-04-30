@@ -1,0 +1,1469 @@
+package androidx.collection;
+
+import androidx.media3.extractor.text.ttml.TtmlNode;
+import com.applovin.impl.sdk.utils.JsonUtils;
+import com.facebook.appevents.iap.InAppPurchaseConstants;
+import com.safedk.android.analytics.brandsafety.m;
+import com.tiktok.appevents.edp.TTEDPEventConstants;
+import java.util.NoSuchElementException;
+import kotlin.Metadata;
+import kotlin.PublishedApi;
+import kotlin.Unit;
+import kotlin.jvm.JvmField;
+import kotlin.jvm.JvmOverloads;
+import kotlin.jvm.functions.Function0;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.functions.Function2;
+import kotlin.jvm.internal.DefaultConstructorMarker;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.SourceDebugExtension;
+import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+import org.greenrobot.osgi.framework.ServicePermission;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes2.dex */
+@Metadata(d1 = {"\u0000`\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0002\b\u0002\n\u0002\u0010\b\n\u0002\b\u0007\n\u0002\u0010\u0016\n\u0002\b\b\n\u0002\u0010\u000b\n\u0000\n\u0002\u0018\u0002\n\u0002\u0010\t\n\u0002\b\u000b\n\u0002\u0010\u0002\n\u0000\n\u0002\u0018\u0002\n\u0002\b\u0002\n\u0002\u0018\u0002\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0002\b\u0004\n\u0002\u0010\u000e\n\u0000\n\u0002\u0010\r\n\u0002\b\u0007\n\u0002\u0018\u0002\n\u0000\b6\u0018\u00002\u00020\u0001B\u0007\b\u0004¢\u0006\u0002\u0010\u0002J&\u0010\u0014\u001a\u00020\u00152\u0018\u0010\u0016\u001a\u0014\u0012\u0004\u0012\u00020\u0018\u0012\u0004\u0012\u00020\u0018\u0012\u0004\u0012\u00020\u00150\u0017H\u0086\bø\u0001\u0000J\u0006\u0010\u0019\u001a\u00020\u0015J&\u0010\u0019\u001a\u00020\u00152\u0018\u0010\u0016\u001a\u0014\u0012\u0004\u0012\u00020\u0018\u0012\u0004\u0012\u00020\u0018\u0012\u0004\u0012\u00020\u00150\u0017H\u0086\bø\u0001\u0000J\u0011\u0010\u001a\u001a\u00020\u00152\u0006\u0010\u001b\u001a\u00020\u0018H\u0086\u0002J\u000e\u0010\u001c\u001a\u00020\u00152\u0006\u0010\u001b\u001a\u00020\u0018J\u000e\u0010\u001d\u001a\u00020\u00152\u0006\u0010\u001e\u001a\u00020\u0018J\u0006\u0010\u001f\u001a\u00020\u0004J&\u0010\u001f\u001a\u00020\u00042\u0018\u0010\u0016\u001a\u0014\u0012\u0004\u0012\u00020\u0018\u0012\u0004\u0012\u00020\u0018\u0012\u0004\u0012\u00020\u00150\u0017H\u0086\bø\u0001\u0000J\u0013\u0010 \u001a\u00020\u00152\b\u0010!\u001a\u0004\u0018\u00010\u0001H\u0096\u0002J\u0010\u0010\"\u001a\u00020\u00042\u0006\u0010\u001b\u001a\u00020\u0018H\u0001JD\u0010#\u001a\u00020$26\u0010%\u001a2\u0012\u0013\u0012\u00110\u0018¢\u0006\f\b&\u0012\b\b'\u0012\u0004\b\b(\u001b\u0012\u0013\u0012\u00110\u0018¢\u0006\f\b&\u0012\b\b'\u0012\u0004\b\b(\u001e\u0012\u0004\u0012\u00020$0\u0017H\u0086\bø\u0001\u0000J/\u0010(\u001a\u00020$2!\u0010%\u001a\u001d\u0012\u0013\u0012\u00110\u0004¢\u0006\f\b&\u0012\b\b'\u0012\u0004\b\b(*\u0012\u0004\u0012\u00020$0)H\u0081\bø\u0001\u0000J/\u0010+\u001a\u00020$2!\u0010%\u001a\u001d\u0012\u0013\u0012\u00110\u0018¢\u0006\f\b&\u0012\b\b'\u0012\u0004\b\b(\u001b\u0012\u0004\u0012\u00020$0)H\u0086\bø\u0001\u0000J/\u0010,\u001a\u00020$2!\u0010%\u001a\u001d\u0012\u0013\u0012\u00110\u0018¢\u0006\f\b&\u0012\b\b'\u0012\u0004\b\b(\u001e\u0012\u0004\u0012\u00020$0)H\u0086\bø\u0001\u0000J\u0011\u0010-\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u0018H\u0086\u0002J\u0016\u0010.\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u00182\u0006\u0010/\u001a\u00020\u0018J\"\u00100\u001a\u00020\u00182\u0006\u0010\u001b\u001a\u00020\u00182\f\u0010/\u001a\b\u0012\u0004\u0012\u00020\u001801H\u0086\bø\u0001\u0000J\b\u00102\u001a\u00020\u0004H\u0016J\u0006\u00103\u001a\u00020\u0015J\u0006\u00104\u001a\u00020\u0015J:\u00105\u001a\u0002062\b\b\u0002\u00107\u001a\u0002082\b\b\u0002\u00109\u001a\u0002082\b\b\u0002\u0010:\u001a\u0002082\b\b\u0002\u0010;\u001a\u00020\u00042\b\b\u0002\u0010<\u001a\u000208H\u0007Jx\u00105\u001a\u0002062\b\b\u0002\u00107\u001a\u0002082\b\b\u0002\u00109\u001a\u0002082\b\b\u0002\u0010:\u001a\u0002082\b\b\u0002\u0010;\u001a\u00020\u00042\b\b\u0002\u0010<\u001a\u00020828\b\u0004\u0010=\u001a2\u0012\u0013\u0012\u00110\u0018¢\u0006\f\b&\u0012\b\b'\u0012\u0004\b\b(\u001b\u0012\u0013\u0012\u00110\u0018¢\u0006\f\b&\u0012\b\b'\u0012\u0004\b\b(\u001e\u0012\u0004\u0012\u0002080\u0017H\u0087\bø\u0001\u0000J\u0006\u0010>\u001a\u00020\u0015J\b\u0010?\u001a\u000206H\u0016R\u0018\u0010\u0003\u001a\u00020\u00048\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0005\u0010\u0002R\u0018\u0010\u0006\u001a\u00020\u00048\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0007\u0010\u0002R\u0011\u0010\b\u001a\u00020\u00048F¢\u0006\u0006\u001a\u0004\b\t\u0010\nR\u0018\u0010\u000b\u001a\u00020\f8\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\r\u0010\u0002R\u0018\u0010\u000e\u001a\u00020\f8\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u000f\u0010\u0002R\u0011\u0010\u0010\u001a\u00020\u00048F¢\u0006\u0006\u001a\u0004\b\u0011\u0010\nR\u0018\u0010\u0012\u001a\u00020\f8\u0000@\u0000X\u0081\u000e¢\u0006\b\n\u0000\u0012\u0004\b\u0013\u0010\u0002\u0082\u0001\u0001@\u0082\u0002\u0007\n\u0005\b\u009920\u0001¨\u0006A"}, d2 = {"Landroidx/collection/LongLongMap;", "", "()V", "_capacity", "", "get_capacity$collection$annotations", "_size", "get_size$collection$annotations", "capacity", "getCapacity", "()I", "keys", "", "getKeys$annotations", "metadata", "getMetadata$annotations", "size", "getSize", "values", "getValues$annotations", TtmlNode.COMBINE_ALL, "", "predicate", "Lkotlin/Function2;", "", "any", "contains", "key", "containsKey", "containsValue", "value", "count", "equals", "other", "findKeyIndex", "forEach", "", "block", "Lkotlin/ParameterName;", "name", "forEachIndexed", "Lkotlin/Function1;", TTEDPEventConstants.EDP_EVENT_PROPERTY_INDEX, "forEachKey", "forEachValue", ServicePermission.GET, "getOrDefault", "defaultValue", "getOrElse", "Lkotlin/Function0;", "hashCode", "isEmpty", "isNotEmpty", "joinToString", "", "separator", "", "prefix", "postfix", "limit", "truncated", "transform", "none", InAppPurchaseConstants.METHOD_TO_STRING, "Landroidx/collection/MutableLongLongMap;", "collection"}, k = 1, mv = {1, 8, 0}, xi = 48)
+@SourceDebugExtension({"SMAP\nLongLongMap.kt\nKotlin\n*S Kotlin\n*F\n+ 1 LongLongMap.kt\nandroidx/collection/LongLongMap\n+ 2 ScatterMap.kt\nandroidx/collection/ScatterMapKt\n+ 3 LongSet.kt\nandroidx/collection/LongSetKt\n*L\n1#1,1047:1\n357#1,6:1050\n367#1,3:1057\n370#1,9:1061\n357#1,6:1070\n367#1,3:1077\n370#1,9:1081\n357#1,6:1090\n367#1,3:1097\n370#1,9:1101\n385#1,4:1110\n357#1,6:1114\n367#1,3:1121\n370#1,2:1125\n389#1,2:1127\n373#1,6:1129\n391#1:1135\n385#1,4:1136\n357#1,6:1140\n367#1,3:1147\n370#1,2:1151\n389#1,2:1153\n373#1,6:1155\n391#1:1161\n385#1,4:1162\n357#1,6:1166\n367#1,3:1173\n370#1,2:1177\n389#1,2:1179\n373#1,6:1181\n391#1:1187\n410#1,3:1188\n357#1,6:1191\n367#1,3:1198\n370#1,2:1202\n413#1,2:1204\n373#1,6:1206\n415#1:1212\n385#1,4:1213\n357#1,6:1217\n367#1,3:1224\n370#1,2:1228\n389#1,2:1230\n373#1,6:1232\n391#1:1238\n385#1,4:1239\n357#1,6:1243\n367#1,3:1250\n370#1,2:1254\n389#1,2:1256\n373#1,6:1258\n391#1:1264\n385#1,4:1265\n357#1,6:1269\n367#1,3:1276\n370#1,2:1280\n389#1,2:1282\n373#1,6:1284\n391#1:1290\n385#1,4:1291\n357#1,6:1295\n367#1,3:1302\n370#1,2:1306\n389#1,2:1308\n373#1,6:1310\n391#1:1316\n385#1,4:1317\n357#1,6:1321\n367#1,3:1328\n370#1,2:1332\n389#1,2:1334\n373#1,6:1336\n391#1:1342\n385#1,4:1343\n357#1,6:1347\n367#1,3:1354\n370#1,2:1358\n389#1,2:1360\n373#1,6:1362\n391#1:1368\n519#1,11:1385\n385#1,4:1396\n357#1,6:1400\n367#1,3:1407\n370#1,2:1411\n389#1:1413\n530#1,10:1414\n390#1:1424\n373#1,6:1425\n391#1:1431\n540#1,2:1432\n519#1,11:1434\n385#1,4:1445\n357#1,6:1449\n367#1,3:1456\n370#1,2:1460\n389#1:1462\n530#1,10:1463\n390#1:1473\n373#1,6:1474\n391#1:1480\n540#1,2:1481\n519#1,11:1483\n385#1,4:1494\n357#1,6:1498\n367#1,3:1505\n370#1,2:1509\n389#1:1511\n530#1,10:1512\n390#1:1522\n373#1,6:1523\n391#1:1529\n540#1,2:1530\n519#1,11:1532\n385#1,4:1543\n357#1,6:1547\n367#1,3:1554\n370#1,2:1558\n389#1:1560\n530#1,10:1561\n390#1:1571\n373#1,6:1572\n391#1:1578\n540#1,2:1579\n519#1,11:1581\n385#1,4:1592\n357#1,6:1596\n367#1,3:1603\n370#1,2:1607\n389#1:1609\n530#1,10:1610\n390#1:1620\n373#1,6:1621\n391#1:1627\n540#1,2:1628\n1826#2:1048\n1688#2:1049\n1826#2:1056\n1688#2:1060\n1826#2:1076\n1688#2:1080\n1826#2:1096\n1688#2:1100\n1826#2:1120\n1688#2:1124\n1826#2:1146\n1688#2:1150\n1826#2:1172\n1688#2:1176\n1826#2:1197\n1688#2:1201\n1826#2:1223\n1688#2:1227\n1826#2:1249\n1688#2:1253\n1826#2:1275\n1688#2:1279\n1826#2:1301\n1688#2:1305\n1826#2:1327\n1688#2:1331\n1826#2:1353\n1688#2:1357\n1619#2:1372\n1615#2:1373\n1795#2,3:1374\n1809#2,3:1377\n1733#2:1380\n1721#2:1381\n1715#2:1382\n1728#2:1383\n1818#2:1384\n1826#2:1406\n1688#2:1410\n1826#2:1455\n1688#2:1459\n1826#2:1504\n1688#2:1508\n1826#2:1553\n1688#2:1557\n1826#2:1602\n1688#2:1606\n849#3,3:1369\n*S KotlinDebug\n*F\n+ 1 LongLongMap.kt\nandroidx/collection/LongLongMap\n*L\n388#1:1050,6\n388#1:1057,3\n388#1:1061,9\n400#1:1070,6\n400#1:1077,3\n400#1:1081,9\n412#1:1090,6\n412#1:1097,3\n412#1:1101,9\n421#1:1110,4\n421#1:1114,6\n421#1:1121,3\n421#1:1125,2\n421#1:1127,2\n421#1:1129,6\n421#1:1135\n431#1:1136,4\n431#1:1140,6\n431#1:1147,3\n431#1:1151,2\n431#1:1153,2\n431#1:1155,6\n431#1:1161\n447#1:1162,4\n447#1:1166,6\n447#1:1173,3\n447#1:1177,2\n447#1:1179,2\n447#1:1181,6\n447#1:1187\n470#1:1188,3\n470#1:1191,6\n470#1:1198,3\n470#1:1202,2\n470#1:1204,2\n470#1:1206,6\n470#1:1212\n494#1:1213,4\n494#1:1217,6\n494#1:1224,3\n494#1:1228,2\n494#1:1230,2\n494#1:1232,6\n494#1:1238\n529#1:1239,4\n529#1:1243,6\n529#1:1250,3\n529#1:1254,2\n529#1:1256,2\n529#1:1258,6\n529#1:1264\n529#1:1265,4\n529#1:1269,6\n529#1:1276,3\n529#1:1280,2\n529#1:1282,2\n529#1:1284,6\n529#1:1290\n550#1:1291,4\n550#1:1295,6\n550#1:1302,3\n550#1:1306,2\n550#1:1308,2\n550#1:1310,6\n550#1:1316\n576#1:1317,4\n576#1:1321,6\n576#1:1328,3\n576#1:1332,2\n576#1:1334,2\n576#1:1336,6\n576#1:1342\n598#1:1343,4\n598#1:1347,6\n598#1:1354,3\n598#1:1358,2\n598#1:1360,2\n598#1:1362,6\n598#1:1368\n-1#1:1385,11\n-1#1:1396,4\n-1#1:1400,6\n-1#1:1407,3\n-1#1:1411,2\n-1#1:1413\n-1#1:1414,10\n-1#1:1424\n-1#1:1425,6\n-1#1:1431\n-1#1:1432,2\n-1#1:1434,11\n-1#1:1445,4\n-1#1:1449,6\n-1#1:1456,3\n-1#1:1460,2\n-1#1:1462\n-1#1:1463,10\n-1#1:1473\n-1#1:1474,6\n-1#1:1480\n-1#1:1481,2\n-1#1:1483,11\n-1#1:1494,4\n-1#1:1498,6\n-1#1:1505,3\n-1#1:1509,2\n-1#1:1511\n-1#1:1512,10\n-1#1:1522\n-1#1:1523,6\n-1#1:1529\n-1#1:1530,2\n-1#1:1532,11\n-1#1:1543,4\n-1#1:1547,6\n-1#1:1554,3\n-1#1:1558,2\n-1#1:1560\n-1#1:1561,10\n-1#1:1571\n-1#1:1572,6\n-1#1:1578\n-1#1:1579,2\n-1#1:1581,11\n-1#1:1592,4\n-1#1:1596,6\n-1#1:1603,3\n-1#1:1607,2\n-1#1:1609\n-1#1:1610,10\n-1#1:1620\n-1#1:1621,6\n-1#1:1627\n-1#1:1628,2\n362#1:1048\n369#1:1049\n388#1:1056\n388#1:1060\n400#1:1076\n400#1:1080\n412#1:1096\n412#1:1100\n421#1:1120\n421#1:1124\n431#1:1146\n431#1:1150\n447#1:1172\n447#1:1176\n470#1:1197\n470#1:1201\n494#1:1223\n494#1:1227\n529#1:1249\n529#1:1253\n529#1:1275\n529#1:1279\n550#1:1301\n550#1:1305\n576#1:1327\n576#1:1331\n598#1:1353\n598#1:1357\n618#1:1372\n621#1:1373\n625#1:1374,3\n626#1:1377,3\n627#1:1380\n628#1:1381\n628#1:1382\n632#1:1383\n635#1:1384\n-1#1:1406\n-1#1:1410\n-1#1:1455\n-1#1:1459\n-1#1:1504\n-1#1:1508\n-1#1:1553\n-1#1:1557\n-1#1:1602\n-1#1:1606\n617#1:1369,3\n*E\n"})
+public abstract class LongLongMap {
+
+    @JvmField
+    public int _capacity;
+
+    @JvmField
+    public int _size;
+
+    @JvmField
+    @NotNull
+    public long[] keys;
+
+    @JvmField
+    @NotNull
+    public long[] metadata;
+
+    @JvmField
+    @NotNull
+    public long[] values;
+
+    public /* synthetic */ LongLongMap(DefaultConstructorMarker defaultConstructorMarker) {
+        this();
+    }
+
+    @PublishedApi
+    public static /* synthetic */ void getKeys$annotations() {
+    }
+
+    @PublishedApi
+    public static /* synthetic */ void getMetadata$annotations() {
+    }
+
+    @PublishedApi
+    public static /* synthetic */ void getValues$annotations() {
+    }
+
+    public static /* synthetic */ void get_capacity$collection$annotations() {
+    }
+
+    public static /* synthetic */ void get_size$collection$annotations() {
+    }
+
+    public static /* synthetic */ String joinToString$default(LongLongMap longLongMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, int i2, Object obj) {
+        if (obj != null) {
+            throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: joinToString");
+        }
+        if ((i2 & 1) != 0) {
+            charSequence = ", ";
+        }
+        if ((i2 & 2) != 0) {
+            charSequence2 = "";
+        }
+        if ((i2 & 4) != 0) {
+            charSequence3 = "";
+        }
+        if ((i2 & 8) != 0) {
+            i = -1;
+        }
+        if ((i2 & 16) != 0) {
+            charSequence4 = "...";
+        }
+        CharSequence charSequence5 = charSequence4;
+        CharSequence charSequence6 = charSequence3;
+        return longLongMap.joinToString(charSequence, charSequence2, charSequence6, i, charSequence5);
+    }
+
+    public final boolean any() {
+        return this._size != 0;
+    }
+
+    public final int count() {
+        return get_size();
+    }
+
+    @JvmOverloads
+    @NotNull
+    public final String joinToString() {
+        return joinToString$default(this, null, null, null, 0, null, 31, null);
+    }
+
+    private LongLongMap() {
+        this.metadata = ScatterMapKt.EmptyGroup;
+        this.keys = LongSetKt.getEmptyLongArray();
+        this.values = LongSetKt.getEmptyLongArray();
+    }
+
+    public final boolean all(@NotNull Function2<? super Long, ? super Long, Boolean> predicate) {
+        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        long[] jArr = this.keys;
+        long[] jArr2 = this.values;
+        long[] jArr3 = this.metadata;
+        int length = jArr3.length - 2;
+        if (length < 0) {
+            return true;
+        }
+        int i = 0;
+        while (true) {
+            long j = jArr3[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i2 = 8 - ((~(i - length)) >>> 31);
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if ((255 & j) < 128) {
+                        int i4 = (i << 3) + i3;
+                        if (!predicate.invoke(Long.valueOf(jArr[i4]), Long.valueOf(jArr2[i4])).booleanValue()) {
+                            return false;
+                        }
+                    }
+                    j >>= 8;
+                }
+                if (i2 != 8) {
+                    return true;
+                }
+            }
+            if (i == length) {
+                return true;
+            }
+            i++;
+        }
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x005e  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final boolean any(@org.jetbrains.annotations.NotNull kotlin.jvm.functions.Function2<? super java.lang.Long, ? super java.lang.Long, java.lang.Boolean> r19) {
+        /*
+            r18 = this;
+            r0 = r18
+            r1 = r19
+            java.lang.String r2 = "predicate"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r1, r2)
+            long[] r2 = r0.keys
+            long[] r3 = r0.values
+            long[] r4 = r0.metadata
+            int r5 = r4.length
+            int r5 = r5 + (-2)
+            r6 = 0
+            if (r5 < 0) goto L63
+            r7 = r6
+        L16:
+            r8 = r4[r7]
+            long r10 = ~r8
+            r12 = 7
+            long r10 = r10 << r12
+            long r10 = r10 & r8
+            r12 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r10 = r10 & r12
+            int r10 = (r10 > r12 ? 1 : (r10 == r12 ? 0 : -1))
+            if (r10 == 0) goto L5e
+            int r10 = r7 - r5
+            int r10 = ~r10
+            int r10 = r10 >>> 31
+            r11 = 8
+            int r10 = 8 - r10
+            r12 = r6
+        L30:
+            if (r12 >= r10) goto L5c
+            r13 = 255(0xff, double:1.26E-321)
+            long r13 = r13 & r8
+            r15 = 128(0x80, double:6.32E-322)
+            int r13 = (r13 > r15 ? 1 : (r13 == r15 ? 0 : -1))
+            if (r13 >= 0) goto L58
+            int r13 = r7 << 3
+            int r13 = r13 + r12
+            r14 = r2[r13]
+            r16 = r3[r13]
+            java.lang.Long r13 = java.lang.Long.valueOf(r14)
+            java.lang.Long r14 = java.lang.Long.valueOf(r16)
+            java.lang.Object r13 = r1.invoke(r13, r14)
+            java.lang.Boolean r13 = (java.lang.Boolean) r13
+            boolean r13 = r13.booleanValue()
+            if (r13 == 0) goto L58
+            r1 = 1
+            return r1
+        L58:
+            long r8 = r8 >> r11
+            int r12 = r12 + 1
+            goto L30
+        L5c:
+            if (r10 != r11) goto L63
+        L5e:
+            if (r7 == r5) goto L63
+            int r7 = r7 + 1
+            goto L16
+        L63:
+            return r6
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongLongMap.any(kotlin.jvm.functions.Function2):boolean");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:17:0x0041  */
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final boolean containsValue(long r15) {
+        /*
+            r14 = this;
+            long[] r0 = r14.values
+            long[] r1 = r14.metadata
+            int r2 = r1.length
+            int r2 = r2 + (-2)
+            r3 = 0
+            if (r2 < 0) goto L46
+            r4 = r3
+        Lb:
+            r5 = r1[r4]
+            long r7 = ~r5
+            r9 = 7
+            long r7 = r7 << r9
+            long r7 = r7 & r5
+            r9 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r7 = r7 & r9
+            int r7 = (r7 > r9 ? 1 : (r7 == r9 ? 0 : -1))
+            if (r7 == 0) goto L41
+            int r7 = r4 - r2
+            int r7 = ~r7
+            int r7 = r7 >>> 31
+            r8 = 8
+            int r7 = 8 - r7
+            r9 = r3
+        L25:
+            if (r9 >= r7) goto L3f
+            r10 = 255(0xff, double:1.26E-321)
+            long r10 = r10 & r5
+            r12 = 128(0x80, double:6.32E-322)
+            int r10 = (r10 > r12 ? 1 : (r10 == r12 ? 0 : -1))
+            if (r10 >= 0) goto L3b
+            int r10 = r4 << 3
+            int r10 = r10 + r9
+            r10 = r0[r10]
+            int r10 = (r15 > r10 ? 1 : (r15 == r10 ? 0 : -1))
+            if (r10 != 0) goto L3b
+            r0 = 1
+            return r0
+        L3b:
+            long r5 = r5 >> r8
+            int r9 = r9 + 1
+            goto L25
+        L3f:
+            if (r7 != r8) goto L46
+        L41:
+            if (r4 == r2) goto L46
+            int r4 = r4 + 1
+            goto Lb
+        L46:
+            return r3
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongLongMap.containsValue(long):boolean");
+    }
+
+    public final int count(@NotNull Function2<? super Long, ? super Long, Boolean> predicate) {
+        Intrinsics.checkNotNullParameter(predicate, "predicate");
+        long[] jArr = this.keys;
+        long[] jArr2 = this.values;
+        long[] jArr3 = this.metadata;
+        int length = jArr3.length - 2;
+        if (length < 0) {
+            return 0;
+        }
+        int i = 0;
+        int i2 = 0;
+        while (true) {
+            long j = jArr3[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i3 = 8 - ((~(i - length)) >>> 31);
+                for (int i4 = 0; i4 < i3; i4++) {
+                    if ((255 & j) < 128) {
+                        int i5 = (i << 3) + i4;
+                        if (predicate.invoke(Long.valueOf(jArr[i5]), Long.valueOf(jArr2[i5])).booleanValue()) {
+                            i2++;
+                        }
+                    }
+                    j >>= 8;
+                }
+                if (i3 != 8) {
+                    return i2;
+                }
+            }
+            if (i == length) {
+                return i2;
+            }
+            i++;
+        }
+    }
+
+    public boolean equals(@Nullable Object other) {
+        boolean z;
+        long[] jArr;
+        boolean z2;
+        long[] jArr2;
+        boolean z3 = true;
+        if (other == this) {
+            return true;
+        }
+        if (!(other instanceof LongLongMap)) {
+            return false;
+        }
+        LongLongMap longLongMap = (LongLongMap) other;
+        if (longLongMap.get_size() != get_size()) {
+            return false;
+        }
+        long[] jArr3 = this.keys;
+        long[] jArr4 = this.values;
+        long[] jArr5 = this.metadata;
+        int length = jArr5.length - 2;
+        if (length < 0) {
+            return true;
+        }
+        int i = 0;
+        while (true) {
+            long j = jArr5[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i2 = 8 - ((~(i - length)) >>> 31);
+                int i3 = 0;
+                while (i3 < i2) {
+                    if ((255 & j) < 128) {
+                        int i4 = (i << 3) + i3;
+                        z2 = z3;
+                        jArr2 = jArr3;
+                        if (jArr4[i4] != longLongMap.get(jArr2[i4])) {
+                            return false;
+                        }
+                    } else {
+                        z2 = z3;
+                        jArr2 = jArr3;
+                    }
+                    j >>= 8;
+                    i3++;
+                    z3 = z2;
+                    jArr3 = jArr2;
+                }
+                z = z3;
+                jArr = jArr3;
+                if (i2 != 8) {
+                    return z;
+                }
+            } else {
+                z = z3;
+                jArr = jArr3;
+            }
+            if (i == length) {
+                return z;
+            }
+            i++;
+            z3 = z;
+            jArr3 = jArr;
+        }
+    }
+
+    public final void forEach(@NotNull Function2<? super Long, ? super Long, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        long[] jArr = this.keys;
+        long[] jArr2 = this.values;
+        long[] jArr3 = this.metadata;
+        int length = jArr3.length - 2;
+        if (length < 0) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            long j = jArr3[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i2 = 8 - ((~(i - length)) >>> 31);
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if ((255 & j) < 128) {
+                        int i4 = (i << 3) + i3;
+                        block.invoke(Long.valueOf(jArr[i4]), Long.valueOf(jArr2[i4]));
+                    }
+                    j >>= 8;
+                }
+                if (i2 != 8) {
+                    return;
+                }
+            }
+            if (i == length) {
+                return;
+            } else {
+                i++;
+            }
+        }
+    }
+
+    @PublishedApi
+    public final void forEachIndexed(@NotNull Function1<? super Integer, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        long[] jArr = this.metadata;
+        int length = jArr.length - 2;
+        if (length < 0) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            long j = jArr[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i2 = 8 - ((~(i - length)) >>> 31);
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if ((255 & j) < 128) {
+                        block.invoke(Integer.valueOf((i << 3) + i3));
+                    }
+                    j >>= 8;
+                }
+                if (i2 != 8) {
+                    return;
+                }
+            }
+            if (i == length) {
+                return;
+            } else {
+                i++;
+            }
+        }
+    }
+
+    public final void forEachKey(@NotNull Function1<? super Long, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        long[] jArr = this.keys;
+        long[] jArr2 = this.metadata;
+        int length = jArr2.length - 2;
+        if (length < 0) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            long j = jArr2[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i2 = 8 - ((~(i - length)) >>> 31);
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if ((255 & j) < 128) {
+                        block.invoke(Long.valueOf(jArr[(i << 3) + i3]));
+                    }
+                    j >>= 8;
+                }
+                if (i2 != 8) {
+                    return;
+                }
+            }
+            if (i == length) {
+                return;
+            } else {
+                i++;
+            }
+        }
+    }
+
+    public final void forEachValue(@NotNull Function1<? super Long, Unit> block) {
+        Intrinsics.checkNotNullParameter(block, "block");
+        long[] jArr = this.values;
+        long[] jArr2 = this.metadata;
+        int length = jArr2.length - 2;
+        if (length < 0) {
+            return;
+        }
+        int i = 0;
+        while (true) {
+            long j = jArr2[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i2 = 8 - ((~(i - length)) >>> 31);
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if ((255 & j) < 128) {
+                        block.invoke(Long.valueOf(jArr[(i << 3) + i3]));
+                    }
+                    j >>= 8;
+                }
+                if (i2 != 8) {
+                    return;
+                }
+            }
+            if (i == length) {
+                return;
+            } else {
+                i++;
+            }
+        }
+    }
+
+    /* JADX INFO: renamed from: getCapacity, reason: from getter */
+    public final int get_capacity() {
+        return this._capacity;
+    }
+
+    public final long getOrElse(long key, @NotNull Function0<Long> defaultValue) {
+        Intrinsics.checkNotNullParameter(defaultValue, "defaultValue");
+        int iFindKeyIndex = findKeyIndex(key);
+        return iFindKeyIndex < 0 ? defaultValue.invoke().longValue() : this.values[iFindKeyIndex];
+    }
+
+    /* JADX INFO: renamed from: getSize, reason: from getter */
+    public final int get_size() {
+        return this._size;
+    }
+
+    public int hashCode() {
+        long[] jArr = this.keys;
+        long[] jArr2 = this.values;
+        long[] jArr3 = this.metadata;
+        int length = jArr3.length - 2;
+        if (length < 0) {
+            return 0;
+        }
+        int i = 0;
+        int iIL1Iii = 0;
+        while (true) {
+            long j = jArr3[i];
+            if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                int i2 = 8 - ((~(i - length)) >>> 31);
+                for (int i3 = 0; i3 < i2; i3++) {
+                    if ((255 & j) < 128) {
+                        int i4 = (i << 3) + i3;
+                        iIL1Iii += IL1Iii.IL1Iii(jArr[i4]) ^ IL1Iii.IL1Iii(jArr2[i4]);
+                    }
+                    j >>= 8;
+                }
+                if (i2 != 8) {
+                    return iIL1Iii;
+                }
+            }
+            if (i == length) {
+                return iIL1Iii;
+            }
+            i++;
+        }
+    }
+
+    public final boolean isEmpty() {
+        return this._size == 0;
+    }
+
+    public final boolean isNotEmpty() {
+        return this._size != 0;
+    }
+
+    @JvmOverloads
+    @NotNull
+    public final String joinToString(@NotNull CharSequence separator) {
+        Intrinsics.checkNotNullParameter(separator, "separator");
+        return joinToString$default(this, separator, null, null, 0, null, 30, null);
+    }
+
+    public final boolean none() {
+        return this._size == 0;
+    }
+
+    @NotNull
+    public String toString() {
+        int i;
+        int i2;
+        int i3;
+        int i4;
+        if (isEmpty()) {
+            return JsonUtils.EMPTY_JSON;
+        }
+        StringBuilder sb = new StringBuilder();
+        sb.append(AbstractJsonLexerKt.BEGIN_OBJ);
+        long[] jArr = this.keys;
+        long[] jArr2 = this.values;
+        long[] jArr3 = this.metadata;
+        int length = jArr3.length - 2;
+        if (length >= 0) {
+            int i5 = 0;
+            int i6 = 0;
+            while (true) {
+                long j = jArr3[i5];
+                if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                    int i7 = 8;
+                    int i8 = 8 - ((~(i5 - length)) >>> 31);
+                    int i9 = 0;
+                    while (i9 < i8) {
+                        if ((255 & j) < 128) {
+                            int i10 = (i5 << 3) + i9;
+                            i2 = i5;
+                            long j2 = jArr[i10];
+                            i3 = i7;
+                            i4 = i9;
+                            long j3 = jArr2[i10];
+                            sb.append(j2);
+                            sb.append(m.ae);
+                            sb.append(j3);
+                            i6++;
+                            if (i6 < this._size) {
+                                sb.append(AbstractJsonLexerKt.COMMA);
+                                sb.append(' ');
+                            }
+                        } else {
+                            i2 = i5;
+                            i3 = i7;
+                            i4 = i9;
+                        }
+                        j >>= i3;
+                        i9 = i4 + 1;
+                        i5 = i2;
+                        i7 = i3;
+                    }
+                    int i11 = i5;
+                    if (i8 != i7) {
+                        break;
+                    }
+                    i = i11;
+                } else {
+                    i = i5;
+                }
+                if (i == length) {
+                    break;
+                }
+                i5 = i + 1;
+            }
+        }
+        sb.append(AbstractJsonLexerKt.END_OBJ);
+        String string = sb.toString();
+        Intrinsics.checkNotNullExpressionValue(string, "s.append('}').toString()");
+        return string;
+    }
+
+    public final boolean contains(long key) {
+        if (findKeyIndex(key) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    public final boolean containsKey(long key) {
+        if (findKeyIndex(key) >= 0) {
+            return true;
+        }
+        return false;
+    }
+
+    @PublishedApi
+    public final int findKeyIndex(long key) {
+        int iIL1Iii = IL1Iii.IL1Iii(key) * ScatterMapKt.MurmurHashC1;
+        int i = iIL1Iii ^ (iIL1Iii << 16);
+        int i2 = i & 127;
+        int i3 = this._capacity;
+        int i4 = (i >>> 7) & i3;
+        int i5 = 0;
+        while (true) {
+            long[] jArr = this.metadata;
+            int i6 = i4 >> 3;
+            int i7 = (i4 & 7) << 3;
+            long j = ((jArr[i6 + 1] << (64 - i7)) & ((-i7) >> 63)) | (jArr[i6] >>> i7);
+            long j2 = (((long) i2) * ScatterMapKt.BitmaskLsb) ^ j;
+            for (long j3 = (~j2) & (j2 - ScatterMapKt.BitmaskLsb) & (-9187201950435737472L); j3 != 0; j3 &= j3 - 1) {
+                int iNumberOfTrailingZeros = ((Long.numberOfTrailingZeros(j3) >> 3) + i4) & i3;
+                if (this.keys[iNumberOfTrailingZeros] == key) {
+                    return iNumberOfTrailingZeros;
+                }
+            }
+            if ((j & ((~j) << 6) & (-9187201950435737472L)) != 0) {
+                return -1;
+            }
+            i5 += 8;
+            i4 = (i4 + i5) & i3;
+        }
+    }
+
+    public final long get(long key) {
+        int iFindKeyIndex = findKeyIndex(key);
+        if (iFindKeyIndex >= 0) {
+            return this.values[iFindKeyIndex];
+        }
+        throw new NoSuchElementException("Cannot find value for key " + key);
+    }
+
+    public final long getOrDefault(long key, long defaultValue) {
+        int iFindKeyIndex = findKeyIndex(key);
+        if (iFindKeyIndex >= 0) {
+            return this.values[iFindKeyIndex];
+        }
+        return defaultValue;
+    }
+
+    @JvmOverloads
+    @NotNull
+    public final String joinToString(@NotNull CharSequence separator, @NotNull CharSequence prefix) {
+        Intrinsics.checkNotNullParameter(separator, "separator");
+        Intrinsics.checkNotNullParameter(prefix, "prefix");
+        return joinToString$default(this, separator, prefix, null, 0, null, 28, null);
+    }
+
+    @JvmOverloads
+    @NotNull
+    public final String joinToString(@NotNull CharSequence separator, @NotNull CharSequence prefix, @NotNull CharSequence postfix) {
+        Intrinsics.checkNotNullParameter(separator, "separator");
+        Intrinsics.checkNotNullParameter(prefix, "prefix");
+        Intrinsics.checkNotNullParameter(postfix, "postfix");
+        return joinToString$default(this, separator, prefix, postfix, 0, null, 24, null);
+    }
+
+    public static /* synthetic */ String joinToString$default(LongLongMap longLongMap, CharSequence charSequence, CharSequence charSequence2, CharSequence charSequence3, int i, CharSequence charSequence4, Function2 transform, int i2, Object obj) {
+        long[] jArr;
+        long[] jArr2;
+        int i3;
+        if (obj == null) {
+            CharSequence separator = (i2 & 1) != 0 ? ", " : charSequence;
+            CharSequence prefix = (i2 & 2) != 0 ? "" : charSequence2;
+            CharSequence postfix = (i2 & 4) == 0 ? charSequence3 : "";
+            int i4 = (i2 & 8) != 0 ? -1 : i;
+            CharSequence truncated = (i2 & 16) != 0 ? "..." : charSequence4;
+            Intrinsics.checkNotNullParameter(separator, "separator");
+            Intrinsics.checkNotNullParameter(prefix, "prefix");
+            Intrinsics.checkNotNullParameter(postfix, "postfix");
+            Intrinsics.checkNotNullParameter(truncated, "truncated");
+            Intrinsics.checkNotNullParameter(transform, "transform");
+            StringBuilder sb = new StringBuilder();
+            sb.append(prefix);
+            long[] jArr3 = longLongMap.keys;
+            long[] jArr4 = longLongMap.values;
+            long[] jArr5 = longLongMap.metadata;
+            int length = jArr5.length - 2;
+            if (length >= 0) {
+                int i5 = 0;
+                int i6 = 0;
+                loop0: while (true) {
+                    long j = jArr5[i5];
+                    int i7 = i5;
+                    if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                        int i8 = 8;
+                        int i9 = 8 - ((~(i7 - length)) >>> 31);
+                        int i10 = 0;
+                        while (i10 < i9) {
+                            if ((j & 255) < 128) {
+                                int i11 = (i7 << 3) + i10;
+                                long j2 = jArr3[i11];
+                                long j3 = jArr4[i11];
+                                if (i6 == i4) {
+                                    sb.append(truncated);
+                                    break loop0;
+                                }
+                                if (i6 != 0) {
+                                    sb.append(separator);
+                                }
+                                i3 = i8;
+                                jArr2 = jArr5;
+                                sb.append((CharSequence) transform.invoke(Long.valueOf(j2), Long.valueOf(j3)));
+                                i6++;
+                            } else {
+                                jArr2 = jArr5;
+                                i3 = i8;
+                            }
+                            j >>= i3;
+                            i10++;
+                            i8 = i3;
+                            jArr5 = jArr2;
+                        }
+                        jArr = jArr5;
+                        if (i9 != i8) {
+                            break;
+                        }
+                    } else {
+                        jArr = jArr5;
+                    }
+                    if (i7 == length) {
+                        break;
+                    }
+                    i5 = i7 + 1;
+                    jArr5 = jArr;
+                }
+                sb.append(postfix);
+            } else {
+                sb.append(postfix);
+            }
+            String string = sb.toString();
+            Intrinsics.checkNotNullExpressionValue(string, "StringBuilder().apply(builderAction).toString()");
+            return string;
+        }
+        throw new UnsupportedOperationException("Super calls with default arguments not supported in this target, function: joinToString");
+    }
+
+    @JvmOverloads
+    @NotNull
+    public final String joinToString(@NotNull CharSequence separator, @NotNull CharSequence prefix, @NotNull CharSequence postfix, int i) {
+        Intrinsics.checkNotNullParameter(separator, "separator");
+        Intrinsics.checkNotNullParameter(prefix, "prefix");
+        Intrinsics.checkNotNullParameter(postfix, "postfix");
+        return joinToString$default(this, separator, prefix, postfix, i, null, 16, null);
+    }
+
+    @JvmOverloads
+    @NotNull
+    public final String joinToString(@NotNull CharSequence separator, @NotNull CharSequence prefix, @NotNull CharSequence postfix, int limit, @NotNull CharSequence truncated) {
+        long[] jArr;
+        long[] jArr2;
+        long[] jArr3;
+        long[] jArr4;
+        long j;
+        int i;
+        Intrinsics.checkNotNullParameter(separator, "separator");
+        Intrinsics.checkNotNullParameter(prefix, "prefix");
+        Intrinsics.checkNotNullParameter(postfix, "postfix");
+        Intrinsics.checkNotNullParameter(truncated, "truncated");
+        StringBuilder sb = new StringBuilder();
+        sb.append(prefix);
+        long[] jArr5 = this.keys;
+        long[] jArr6 = this.values;
+        long[] jArr7 = this.metadata;
+        int length = jArr7.length - 2;
+        if (length >= 0) {
+            int i2 = 0;
+            int i3 = 0;
+            loop0: while (true) {
+                long j2 = jArr7[i2];
+                if ((((~j2) << 7) & j2 & (-9187201950435737472L)) != -9187201950435737472L) {
+                    int i4 = 8;
+                    int i5 = 8 - ((~(i2 - length)) >>> 31);
+                    int i6 = 0;
+                    while (i6 < i5) {
+                        if ((j2 & 255) < 128) {
+                            int i7 = (i2 << 3) + i6;
+                            jArr3 = jArr6;
+                            jArr4 = jArr7;
+                            long j3 = jArr5[i7];
+                            j = j2;
+                            long j4 = jArr3[i7];
+                            i = i4;
+                            if (i3 == limit) {
+                                sb.append(truncated);
+                                break loop0;
+                            }
+                            if (i3 != 0) {
+                                sb.append(separator);
+                            }
+                            sb.append(j3);
+                            sb.append('=');
+                            sb.append(j4);
+                            i3++;
+                        } else {
+                            jArr3 = jArr6;
+                            jArr4 = jArr7;
+                            j = j2;
+                            i = i4;
+                        }
+                        j2 = j >> i;
+                        i6++;
+                        i4 = i;
+                        jArr6 = jArr3;
+                        jArr7 = jArr4;
+                    }
+                    jArr = jArr6;
+                    jArr2 = jArr7;
+                    if (i5 != i4) {
+                        break;
+                    }
+                } else {
+                    jArr = jArr6;
+                    jArr2 = jArr7;
+                }
+                if (i2 == length) {
+                    break;
+                }
+                i2++;
+                jArr6 = jArr;
+                jArr7 = jArr2;
+            }
+            sb.append(postfix);
+        } else {
+            sb.append(postfix);
+        }
+        String string = sb.toString();
+        Intrinsics.checkNotNullExpressionValue(string, "StringBuilder().apply(builderAction).toString()");
+        return string;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:20:0x009b A[PHI: r12
+  0x009b: PHI (r12v2 int) = (r12v1 int), (r12v3 int) binds: [B:6:0x004c, B:19:0x0099] A[DONT_GENERATE, DONT_INLINE]] */
+    @kotlin.jvm.JvmOverloads
+    @org.jetbrains.annotations.NotNull
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final java.lang.String joinToString(@org.jetbrains.annotations.NotNull java.lang.CharSequence r23, @org.jetbrains.annotations.NotNull java.lang.CharSequence r24, @org.jetbrains.annotations.NotNull java.lang.CharSequence r25, int r26, @org.jetbrains.annotations.NotNull java.lang.CharSequence r27, @org.jetbrains.annotations.NotNull kotlin.jvm.functions.Function2<? super java.lang.Long, ? super java.lang.Long, ? extends java.lang.CharSequence> r28) {
+        /*
+            r22 = this;
+            r0 = r22
+            r1 = r23
+            r2 = r24
+            r3 = r25
+            r4 = r27
+            r5 = r28
+            java.lang.String r6 = "separator"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r1, r6)
+            java.lang.String r6 = "prefix"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r6)
+            java.lang.String r6 = "postfix"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r6)
+            java.lang.String r6 = "truncated"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r6)
+            java.lang.String r6 = "transform"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r5, r6)
+            java.lang.StringBuilder r6 = new java.lang.StringBuilder
+            r6.<init>()
+            r6.append(r2)
+            long[] r2 = r0.keys
+            long[] r7 = r0.values
+            long[] r8 = r0.metadata
+            int r9 = r8.length
+            int r9 = r9 + (-2)
+            if (r9 < 0) goto La4
+            r11 = 0
+            r12 = 0
+        L3a:
+            r13 = r8[r11]
+            r15 = r11
+            long r10 = ~r13
+            r16 = 7
+            long r10 = r10 << r16
+            long r10 = r10 & r13
+            r16 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r10 = r10 & r16
+            int r10 = (r10 > r16 ? 1 : (r10 == r16 ? 0 : -1))
+            if (r10 == 0) goto L9b
+            int r11 = r15 - r9
+            int r10 = ~r11
+            int r10 = r10 >>> 31
+            r11 = 8
+            int r10 = 8 - r10
+            r16 = r11
+            r11 = 0
+        L5a:
+            if (r11 >= r10) goto L97
+            r17 = 255(0xff, double:1.26E-321)
+            long r17 = r13 & r17
+            r19 = 128(0x80, double:6.32E-322)
+            int r17 = (r17 > r19 ? 1 : (r17 == r19 ? 0 : -1))
+            if (r17 >= 0) goto L8e
+            int r17 = r15 << 3
+            int r17 = r17 + r11
+            r18 = r2[r17]
+            r20 = r7[r17]
+            r0 = r26
+            if (r12 != r0) goto L76
+            r6.append(r4)
+            goto La7
+        L76:
+            if (r12 == 0) goto L7b
+            r6.append(r1)
+        L7b:
+            java.lang.Long r0 = java.lang.Long.valueOf(r18)
+            java.lang.Long r1 = java.lang.Long.valueOf(r20)
+            java.lang.Object r0 = r5.invoke(r0, r1)
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            r6.append(r0)
+            int r12 = r12 + 1
+        L8e:
+            long r13 = r13 >> r16
+            int r11 = r11 + 1
+            r0 = r22
+            r1 = r23
+            goto L5a
+        L97:
+            r0 = r16
+            if (r10 != r0) goto La4
+        L9b:
+            if (r15 == r9) goto La4
+            int r11 = r15 + 1
+            r0 = r22
+            r1 = r23
+            goto L3a
+        La4:
+            r6.append(r3)
+        La7:
+            java.lang.String r0 = r6.toString()
+            java.lang.String r1 = "StringBuilder().apply(builderAction).toString()"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r1)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongLongMap.joinToString(java.lang.CharSequence, java.lang.CharSequence, java.lang.CharSequence, int, java.lang.CharSequence, kotlin.jvm.functions.Function2):java.lang.String");
+    }
+
+    @JvmOverloads
+    @NotNull
+    public final String joinToString(@NotNull CharSequence charSequence, @NotNull CharSequence prefix, @NotNull CharSequence postfix, int i, @NotNull Function2<? super Long, ? super Long, ? extends CharSequence> transform) {
+        int i2;
+        CharSequence separator = charSequence;
+        Intrinsics.checkNotNullParameter(separator, "separator");
+        Intrinsics.checkNotNullParameter(prefix, "prefix");
+        Intrinsics.checkNotNullParameter(postfix, "postfix");
+        Intrinsics.checkNotNullParameter(transform, "transform");
+        StringBuilder sb = new StringBuilder();
+        sb.append(prefix);
+        long[] jArr = this.keys;
+        long[] jArr2 = this.values;
+        long[] jArr3 = this.metadata;
+        int length = jArr3.length - 2;
+        if (length >= 0) {
+            int i3 = 0;
+            int i4 = 0;
+            loop0: while (true) {
+                long j = jArr3[i3];
+                if ((((~j) << 7) & j & (-9187201950435737472L)) != -9187201950435737472L) {
+                    int i5 = 8;
+                    int i6 = 8 - ((~(i3 - length)) >>> 31);
+                    int i7 = 0;
+                    while (i7 < i6) {
+                        if ((j & 255) < 128) {
+                            int i8 = (i3 << 3) + i7;
+                            long j2 = jArr[i8];
+                            long j3 = jArr2[i8];
+                            i2 = i5;
+                            if (i4 == i) {
+                                sb.append((CharSequence) "...");
+                                break loop0;
+                            }
+                            if (i4 != 0) {
+                                sb.append(separator);
+                            }
+                            sb.append(transform.invoke(Long.valueOf(j2), Long.valueOf(j3)));
+                            i4++;
+                        } else {
+                            i2 = i5;
+                        }
+                        j >>= i2;
+                        i7++;
+                        separator = charSequence;
+                        i5 = i2;
+                    }
+                    if (i6 != i5) {
+                        break;
+                    }
+                }
+                if (i3 == length) {
+                    break;
+                }
+                i3++;
+                separator = charSequence;
+            }
+            sb.append(postfix);
+        } else {
+            sb.append(postfix);
+        }
+        String string = sb.toString();
+        Intrinsics.checkNotNullExpressionValue(string, "StringBuilder().apply(builderAction).toString()");
+        return string;
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0096 A[PHI: r11
+  0x0096: PHI (r11v2 int) = (r11v1 int), (r11v3 int) binds: [B:6:0x0044, B:20:0x0094] A[DONT_GENERATE, DONT_INLINE]] */
+    @kotlin.jvm.JvmOverloads
+    @org.jetbrains.annotations.NotNull
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final java.lang.String joinToString(@org.jetbrains.annotations.NotNull java.lang.CharSequence r22, @org.jetbrains.annotations.NotNull java.lang.CharSequence r23, @org.jetbrains.annotations.NotNull java.lang.CharSequence r24, @org.jetbrains.annotations.NotNull kotlin.jvm.functions.Function2<? super java.lang.Long, ? super java.lang.Long, ? extends java.lang.CharSequence> r25) {
+        /*
+            r21 = this;
+            r0 = r21
+            r1 = r22
+            r2 = r23
+            r3 = r24
+            r4 = r25
+            java.lang.String r5 = "separator"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r1, r5)
+            java.lang.String r5 = "prefix"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r5)
+            java.lang.String r5 = "postfix"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r5)
+            java.lang.String r5 = "transform"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r4, r5)
+            java.lang.StringBuilder r5 = new java.lang.StringBuilder
+            r5.<init>()
+            r5.append(r2)
+            long[] r2 = r0.keys
+            long[] r6 = r0.values
+            long[] r7 = r0.metadata
+            int r8 = r7.length
+            int r8 = r8 + (-2)
+            if (r8 < 0) goto L9d
+            r10 = 0
+            r11 = 0
+        L33:
+            r12 = r7[r10]
+            long r14 = ~r12
+            r16 = 7
+            long r14 = r14 << r16
+            long r14 = r14 & r12
+            r16 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r14 = r14 & r16
+            int r14 = (r14 > r16 ? 1 : (r14 == r16 ? 0 : -1))
+            if (r14 == 0) goto L96
+            int r14 = r10 - r8
+            int r14 = ~r14
+            int r14 = r14 >>> 31
+            r15 = 8
+            int r14 = 8 - r14
+            r9 = 0
+        L50:
+            if (r9 >= r14) goto L93
+            r16 = 255(0xff, double:1.26E-321)
+            long r16 = r12 & r16
+            r18 = 128(0x80, double:6.32E-322)
+            int r16 = (r16 > r18 ? 1 : (r16 == r18 ? 0 : -1))
+            if (r16 >= 0) goto L88
+            int r16 = r10 << 3
+            int r16 = r16 + r9
+            r17 = r2[r16]
+            r19 = r6[r16]
+            r16 = r15
+            r15 = -1
+            if (r11 != r15) goto L6f
+            java.lang.String r1 = "..."
+            r5.append(r1)
+            goto La0
+        L6f:
+            if (r11 == 0) goto L74
+            r5.append(r1)
+        L74:
+            java.lang.Long r15 = java.lang.Long.valueOf(r17)
+            java.lang.Long r0 = java.lang.Long.valueOf(r19)
+            java.lang.Object r0 = r4.invoke(r15, r0)
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            r5.append(r0)
+            int r11 = r11 + 1
+            goto L8a
+        L88:
+            r16 = r15
+        L8a:
+            long r12 = r12 >> r16
+            int r9 = r9 + 1
+            r0 = r21
+            r15 = r16
+            goto L50
+        L93:
+            r0 = r15
+            if (r14 != r0) goto L9d
+        L96:
+            if (r10 == r8) goto L9d
+            int r10 = r10 + 1
+            r0 = r21
+            goto L33
+        L9d:
+            r5.append(r3)
+        La0:
+            java.lang.String r0 = r5.toString()
+            java.lang.String r1 = "StringBuilder().apply(builderAction).toString()"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r1)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongLongMap.joinToString(java.lang.CharSequence, java.lang.CharSequence, java.lang.CharSequence, kotlin.jvm.functions.Function2):java.lang.String");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x008a A[PHI: r10
+  0x008a: PHI (r10v2 int) = (r10v1 int), (r10v3 int) binds: [B:6:0x003a, B:20:0x0088] A[DONT_GENERATE, DONT_INLINE]] */
+    @kotlin.jvm.JvmOverloads
+    @org.jetbrains.annotations.NotNull
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final java.lang.String joinToString(@org.jetbrains.annotations.NotNull java.lang.CharSequence r22, @org.jetbrains.annotations.NotNull java.lang.CharSequence r23, @org.jetbrains.annotations.NotNull kotlin.jvm.functions.Function2<? super java.lang.Long, ? super java.lang.Long, ? extends java.lang.CharSequence> r24) {
+        /*
+            r21 = this;
+            r0 = r21
+            r1 = r22
+            r2 = r23
+            r3 = r24
+            java.lang.String r4 = "separator"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r1, r4)
+            java.lang.String r4 = "prefix"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r4)
+            java.lang.String r4 = "transform"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r3, r4)
+            java.lang.StringBuilder r4 = new java.lang.StringBuilder
+            r4.<init>()
+            r4.append(r2)
+            long[] r2 = r0.keys
+            long[] r5 = r0.values
+            long[] r6 = r0.metadata
+            int r7 = r6.length
+            int r7 = r7 + (-2)
+            if (r7 < 0) goto L8f
+            r9 = 0
+            r10 = 0
+        L2c:
+            r11 = r6[r9]
+            long r13 = ~r11
+            r15 = 7
+            long r13 = r13 << r15
+            long r13 = r13 & r11
+            r15 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r13 = r13 & r15
+            int r13 = (r13 > r15 ? 1 : (r13 == r15 ? 0 : -1))
+            if (r13 == 0) goto L8a
+            int r13 = r9 - r7
+            int r13 = ~r13
+            int r13 = r13 >>> 31
+            r14 = 8
+            int r13 = 8 - r13
+            r15 = 0
+        L46:
+            if (r15 >= r13) goto L87
+            r16 = 255(0xff, double:1.26E-321)
+            long r16 = r11 & r16
+            r18 = 128(0x80, double:6.32E-322)
+            int r16 = (r16 > r18 ? 1 : (r16 == r18 ? 0 : -1))
+            if (r16 >= 0) goto L7e
+            int r16 = r9 << 3
+            int r16 = r16 + r15
+            r17 = r2[r16]
+            r19 = r5[r16]
+            r8 = -1
+            if (r10 != r8) goto L63
+            java.lang.String r1 = "..."
+            r4.append(r1)
+            goto L94
+        L63:
+            if (r10 == 0) goto L68
+            r4.append(r1)
+        L68:
+            java.lang.Long r8 = java.lang.Long.valueOf(r17)
+            r16 = r14
+            java.lang.Long r14 = java.lang.Long.valueOf(r19)
+            java.lang.Object r8 = r3.invoke(r8, r14)
+            java.lang.CharSequence r8 = (java.lang.CharSequence) r8
+            r4.append(r8)
+            int r10 = r10 + 1
+            goto L80
+        L7e:
+            r16 = r14
+        L80:
+            long r11 = r11 >> r16
+            int r15 = r15 + 1
+            r14 = r16
+            goto L46
+        L87:
+            r8 = r14
+            if (r13 != r8) goto L8f
+        L8a:
+            if (r9 == r7) goto L8f
+            int r9 = r9 + 1
+            goto L2c
+        L8f:
+            java.lang.String r1 = ""
+            r4.append(r1)
+        L94:
+            java.lang.String r1 = r4.toString()
+            java.lang.String r2 = "StringBuilder().apply(builderAction).toString()"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r2)
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongLongMap.joinToString(java.lang.CharSequence, java.lang.CharSequence, kotlin.jvm.functions.Function2):java.lang.String");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x008a A[PHI: r11
+  0x008a: PHI (r11v2 int) = (r11v1 int), (r11v3 int) binds: [B:6:0x0038, B:20:0x0088] A[DONT_GENERATE, DONT_INLINE]] */
+    @kotlin.jvm.JvmOverloads
+    @org.jetbrains.annotations.NotNull
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final java.lang.String joinToString(@org.jetbrains.annotations.NotNull java.lang.CharSequence r23, @org.jetbrains.annotations.NotNull kotlin.jvm.functions.Function2<? super java.lang.Long, ? super java.lang.Long, ? extends java.lang.CharSequence> r24) {
+        /*
+            r22 = this;
+            r0 = r22
+            r1 = r23
+            r2 = r24
+            java.lang.String r3 = "separator"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r1, r3)
+            java.lang.String r3 = "transform"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r2, r3)
+            java.lang.StringBuilder r3 = new java.lang.StringBuilder
+            r3.<init>()
+            java.lang.String r4 = ""
+            r3.append(r4)
+            long[] r5 = r0.keys
+            long[] r6 = r0.values
+            long[] r7 = r0.metadata
+            int r8 = r7.length
+            int r8 = r8 + (-2)
+            if (r8 < 0) goto L91
+            r10 = 0
+            r11 = 0
+        L27:
+            r12 = r7[r10]
+            long r14 = ~r12
+            r16 = 7
+            long r14 = r14 << r16
+            long r14 = r14 & r12
+            r16 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r14 = r14 & r16
+            int r14 = (r14 > r16 ? 1 : (r14 == r16 ? 0 : -1))
+            if (r14 == 0) goto L8a
+            int r14 = r10 - r8
+            int r14 = ~r14
+            int r14 = r14 >>> 31
+            r15 = 8
+            int r14 = 8 - r14
+            r9 = 0
+        L44:
+            if (r9 >= r14) goto L87
+            r17 = 255(0xff, double:1.26E-321)
+            long r17 = r12 & r17
+            r19 = 128(0x80, double:6.32E-322)
+            int r17 = (r17 > r19 ? 1 : (r17 == r19 ? 0 : -1))
+            if (r17 >= 0) goto L7c
+            int r17 = r10 << 3
+            int r17 = r17 + r9
+            r18 = r5[r17]
+            r20 = r6[r17]
+            r17 = r15
+            r15 = -1
+            if (r11 != r15) goto L63
+            java.lang.String r1 = "..."
+            r3.append(r1)
+            goto L94
+        L63:
+            if (r11 == 0) goto L68
+            r3.append(r1)
+        L68:
+            java.lang.Long r15 = java.lang.Long.valueOf(r18)
+            java.lang.Long r0 = java.lang.Long.valueOf(r20)
+            java.lang.Object r0 = r2.invoke(r15, r0)
+            java.lang.CharSequence r0 = (java.lang.CharSequence) r0
+            r3.append(r0)
+            int r11 = r11 + 1
+            goto L7e
+        L7c:
+            r17 = r15
+        L7e:
+            long r12 = r12 >> r17
+            int r9 = r9 + 1
+            r0 = r22
+            r15 = r17
+            goto L44
+        L87:
+            r0 = r15
+            if (r14 != r0) goto L91
+        L8a:
+            if (r10 == r8) goto L91
+            int r10 = r10 + 1
+            r0 = r22
+            goto L27
+        L91:
+            r3.append(r4)
+        L94:
+            java.lang.String r0 = r3.toString()
+            java.lang.String r1 = "StringBuilder().apply(builderAction).toString()"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r0, r1)
+            return r0
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongLongMap.joinToString(java.lang.CharSequence, kotlin.jvm.functions.Function2):java.lang.String");
+    }
+
+    /* JADX WARN: Removed duplicated region for block: B:21:0x0080 A[PHI: r10
+  0x0080: PHI (r10v2 int) = (r10v1 int), (r10v3 int) binds: [B:6:0x002e, B:20:0x007e] A[DONT_GENERATE, DONT_INLINE]] */
+    @kotlin.jvm.JvmOverloads
+    @org.jetbrains.annotations.NotNull
+    /*
+        Code decompiled incorrectly, please refer to instructions dump.
+        To view partially-correct code enable 'Show inconsistent code' option in preferences
+    */
+    public final java.lang.String joinToString(@org.jetbrains.annotations.NotNull kotlin.jvm.functions.Function2<? super java.lang.Long, ? super java.lang.Long, ? extends java.lang.CharSequence> r22) {
+        /*
+            r21 = this;
+            r0 = r21
+            r1 = r22
+            java.lang.String r2 = "transform"
+            kotlin.jvm.internal.Intrinsics.checkNotNullParameter(r1, r2)
+            java.lang.StringBuilder r2 = new java.lang.StringBuilder
+            r2.<init>()
+            java.lang.String r3 = ""
+            r2.append(r3)
+            long[] r4 = r0.keys
+            long[] r5 = r0.values
+            long[] r6 = r0.metadata
+            int r7 = r6.length
+            int r7 = r7 + (-2)
+            if (r7 < 0) goto L85
+            r9 = 0
+            r10 = 0
+        L20:
+            r11 = r6[r9]
+            long r13 = ~r11
+            r15 = 7
+            long r13 = r13 << r15
+            long r13 = r13 & r11
+            r15 = -9187201950435737472(0x8080808080808080, double:-2.937446524422997E-306)
+            long r13 = r13 & r15
+            int r13 = (r13 > r15 ? 1 : (r13 == r15 ? 0 : -1))
+            if (r13 == 0) goto L80
+            int r13 = r9 - r7
+            int r13 = ~r13
+            int r13 = r13 >>> 31
+            r14 = 8
+            int r13 = 8 - r13
+            r15 = 0
+        L3a:
+            if (r15 >= r13) goto L7d
+            r16 = 255(0xff, double:1.26E-321)
+            long r16 = r11 & r16
+            r18 = 128(0x80, double:6.32E-322)
+            int r16 = (r16 > r18 ? 1 : (r16 == r18 ? 0 : -1))
+            if (r16 >= 0) goto L74
+            int r16 = r9 << 3
+            int r16 = r16 + r15
+            r17 = r4[r16]
+            r19 = r5[r16]
+            r8 = -1
+            if (r10 != r8) goto L57
+            java.lang.String r1 = "..."
+            r2.append(r1)
+            goto L88
+        L57:
+            if (r10 == 0) goto L5e
+            java.lang.String r8 = ", "
+            r2.append(r8)
+        L5e:
+            java.lang.Long r8 = java.lang.Long.valueOf(r17)
+            r17 = r14
+            java.lang.Long r14 = java.lang.Long.valueOf(r19)
+            java.lang.Object r8 = r1.invoke(r8, r14)
+            java.lang.CharSequence r8 = (java.lang.CharSequence) r8
+            r2.append(r8)
+            int r10 = r10 + 1
+            goto L76
+        L74:
+            r17 = r14
+        L76:
+            long r11 = r11 >> r17
+            int r15 = r15 + 1
+            r14 = r17
+            goto L3a
+        L7d:
+            r8 = r14
+            if (r13 != r8) goto L85
+        L80:
+            if (r9 == r7) goto L85
+            int r9 = r9 + 1
+            goto L20
+        L85:
+            r2.append(r3)
+        L88:
+            java.lang.String r1 = r2.toString()
+            java.lang.String r2 = "StringBuilder().apply(builderAction).toString()"
+            kotlin.jvm.internal.Intrinsics.checkNotNullExpressionValue(r1, r2)
+            return r1
+        */
+        throw new UnsupportedOperationException("Method not decompiled: androidx.collection.LongLongMap.joinToString(kotlin.jvm.functions.Function2):java.lang.String");
+    }
+}

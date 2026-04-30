@@ -1,0 +1,94 @@
+package androidx.core.graphics;
+
+import android.graphics.Rect;
+import androidx.annotation.RequiresApi;
+import androidx.annotation.RestrictTo;
+import kotlinx.serialization.json.internal.AbstractJsonLexerKt;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes11.dex */
+public final class Insets {
+    public static final Insets NONE = new Insets(0, 0, 0, 0);
+    public final int bottom;
+    public final int left;
+    public final int right;
+
+    /* JADX INFO: renamed from: top, reason: collision with root package name */
+    public final int f23568top;
+
+    public static Insets of(int i, int i2, int i3, int i4) {
+        return (i == 0 && i2 == 0 && i3 == 0 && i4 == 0) ? NONE : new Insets(i, i2, i3, i4);
+    }
+
+    public boolean equals(Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        if (obj == null || Insets.class != obj.getClass()) {
+            return false;
+        }
+        Insets insets = (Insets) obj;
+        return this.bottom == insets.bottom && this.left == insets.left && this.right == insets.right && this.f23568top == insets.f23568top;
+    }
+
+    @RequiresApi(29)
+    public static class Api29Impl {
+        private Api29Impl() {
+        }
+
+        public static android.graphics.Insets of(int i, int i2, int i3, int i4) {
+            return android.graphics.Insets.of(i, i2, i3, i4);
+        }
+    }
+
+    public static Insets add(Insets insets, Insets insets2) {
+        return of(insets.left + insets2.left, insets.f23568top + insets2.f23568top, insets.right + insets2.right, insets.bottom + insets2.bottom);
+    }
+
+    public static Insets max(Insets insets, Insets insets2) {
+        return of(Math.max(insets.left, insets2.left), Math.max(insets.f23568top, insets2.f23568top), Math.max(insets.right, insets2.right), Math.max(insets.bottom, insets2.bottom));
+    }
+
+    public static Insets min(Insets insets, Insets insets2) {
+        return of(Math.min(insets.left, insets2.left), Math.min(insets.f23568top, insets2.f23568top), Math.min(insets.right, insets2.right), Math.min(insets.bottom, insets2.bottom));
+    }
+
+    public static Insets subtract(Insets insets, Insets insets2) {
+        return of(insets.left - insets2.left, insets.f23568top - insets2.f23568top, insets.right - insets2.right, insets.bottom - insets2.bottom);
+    }
+
+    public int hashCode() {
+        return (((((this.left * 31) + this.f23568top) * 31) + this.right) * 31) + this.bottom;
+    }
+
+    @RequiresApi(29)
+    public android.graphics.Insets toPlatformInsets() {
+        return Api29Impl.of(this.left, this.f23568top, this.right, this.bottom);
+    }
+
+    public String toString() {
+        return "Insets{left=" + this.left + ", top=" + this.f23568top + ", right=" + this.right + ", bottom=" + this.bottom + AbstractJsonLexerKt.END_OBJ;
+    }
+
+    private Insets(int i, int i2, int i3, int i4) {
+        this.left = i;
+        this.f23568top = i2;
+        this.right = i3;
+        this.bottom = i4;
+    }
+
+    public static Insets of(Rect rect) {
+        return of(rect.left, rect.top, rect.right, rect.bottom);
+    }
+
+    @RequiresApi(api = 29)
+    public static Insets toCompatInsets(android.graphics.Insets insets) {
+        return of(insets.left, insets.top, insets.right, insets.bottom);
+    }
+
+    @RequiresApi(api = 29)
+    @RestrictTo({RestrictTo.Scope.LIBRARY_GROUP_PREFIX})
+    @Deprecated
+    public static Insets wrap(android.graphics.Insets insets) {
+        return toCompatInsets(insets);
+    }
+}

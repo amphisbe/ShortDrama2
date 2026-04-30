@@ -1,0 +1,57 @@
+package com.novelah.storyon.databinding;
+
+import android.view.LayoutInflater;
+import android.view.View;
+import android.view.ViewGroup;
+import android.widget.ImageView;
+import android.widget.LinearLayout;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+import androidx.viewbinding.ViewBinding;
+import androidx.viewbinding.ViewBindings;
+import com.novelah.storyon.R$id;
+import com.novelah.storyon.R$layout;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes11.dex */
+public final class LayoutInfoExclusiveBinding implements ViewBinding {
+
+    /* JADX INFO: renamed from: il丨l丨, reason: contains not printable characters */
+    public final LinearLayout f12510ill;
+
+    /* JADX INFO: renamed from: 丨丨丨丨, reason: contains not printable characters */
+    public final ImageView f12511;
+
+    @NonNull
+    public static LayoutInfoExclusiveBinding inflate(@NonNull LayoutInflater layoutInflater) {
+        return inflate(layoutInflater, null, false);
+    }
+
+    @NonNull
+    public static LayoutInfoExclusiveBinding inflate(@NonNull LayoutInflater layoutInflater, @Nullable ViewGroup viewGroup, boolean z) {
+        View viewInflate = layoutInflater.inflate(R$layout.layout_info_exclusive, viewGroup, false);
+        if (z) {
+            viewGroup.addView(viewInflate);
+        }
+        return bind(viewInflate);
+    }
+
+    @Override // androidx.viewbinding.ViewBinding
+    /* JADX INFO: renamed from: IL1Iii, reason: merged with bridge method [inline-methods] */
+    public LinearLayout getRoot() {
+        return this.f12510ill;
+    }
+
+    public LayoutInfoExclusiveBinding(LinearLayout linearLayout, ImageView imageView) {
+        this.f12510ill = linearLayout;
+        this.f12511 = imageView;
+    }
+
+    @NonNull
+    public static LayoutInfoExclusiveBinding bind(@NonNull View view) {
+        ImageView imageView = (ImageView) ViewBindings.findChildViewById(view, R$id.iv_info);
+        if (imageView != null) {
+            return new LayoutInfoExclusiveBinding((LinearLayout) view, imageView);
+        }
+        throw new NullPointerException("Missing required view with ID: ".concat(view.getResources().getResourceName(R$id.iv_info)));
+    }
+}

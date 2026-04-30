@@ -1,0 +1,5 @@
+package I1Iili1;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes10.dex */
+public abstract class IL1Iii {
+}

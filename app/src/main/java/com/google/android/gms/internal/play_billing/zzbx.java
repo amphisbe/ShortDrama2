@@ -1,0 +1,51 @@
+package com.google.android.gms.internal.play_billing;
+
+import java.util.Set;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes5.dex */
+public abstract class zzbx extends zzbq implements Set {
+    private transient zzbt zza;
+
+    @Override // java.util.Collection, java.util.Set
+    public final boolean equals(Object obj) {
+        if (obj == this || obj == this) {
+            return true;
+        }
+        if (obj instanceof Set) {
+            Set set = (Set) obj;
+            try {
+                if (size() == set.size()) {
+                    return containsAll(set);
+                }
+            } catch (ClassCastException | NullPointerException unused) {
+            }
+        }
+        return false;
+    }
+
+    @Override // com.google.android.gms.internal.play_billing.zzbq, java.util.AbstractCollection, java.util.Collection, java.lang.Iterable
+    /* JADX INFO: renamed from: zze */
+    public abstract zzch iterator();
+
+    @Override // com.google.android.gms.internal.play_billing.zzbq
+    public zzbt zzd() {
+        zzbt zzbtVar = this.zza;
+        if (zzbtVar != null) {
+            return zzbtVar;
+        }
+        zzbt zzbtVarZzh = zzh();
+        this.zza = zzbtVarZzh;
+        return zzbtVarZzh;
+    }
+
+    @Override // java.util.Collection, java.util.Set
+    public final int hashCode() {
+        return zzcg.zza(this);
+    }
+
+    public zzbt zzh() {
+        Object[] array = toArray();
+        int i = zzbt.zzd;
+        return zzbt.zzi(array, array.length);
+    }
+}

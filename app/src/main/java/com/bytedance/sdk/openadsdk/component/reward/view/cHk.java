@@ -1,0 +1,117 @@
+package com.bytedance.sdk.openadsdk.component.reward.view;
+
+import android.content.Context;
+import android.graphics.Color;
+import android.view.View;
+import android.widget.FrameLayout;
+import android.widget.LinearLayout;
+import android.widget.RelativeLayout;
+import androidx.core.view.ViewCompat;
+import com.bytedance.sdk.openadsdk.core.model.bwT;
+import com.bytedance.sdk.openadsdk.core.widget.PAGLogoView;
+import com.bytedance.sdk.openadsdk.core.widget.ZMn;
+import com.bytedance.sdk.openadsdk.utils.Lb;
+import com.bytedance.sdk.openadsdk.utils.YM;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes5.dex */
+public class cHk {
+    public static void gb(FrameLayout frameLayout, bwT bwt) {
+        Context context = frameLayout.getContext();
+        com.bytedance.sdk.openadsdk.core.jK.Czi czi = new com.bytedance.sdk.openadsdk.core.jK.Czi(context);
+        czi.setId(YM.Wm);
+        czi.setBackgroundColor(Color.parseColor("#F8F8F8"));
+        frameLayout.addView(czi, new FrameLayout.LayoutParams(-1, -1));
+        View rct = new com.bytedance.sdk.openadsdk.common.Rct(context);
+        rct.setId(YM.lw);
+        czi.addView(rct, new RelativeLayout.LayoutParams(-1, -1));
+        com.bytedance.sdk.openadsdk.core.jK.jK jKVar = new com.bytedance.sdk.openadsdk.core.jK.jK(context);
+        jKVar.setId(YM.lK);
+        jKVar.setOrientation(1);
+        jKVar.setVisibility(8);
+        jKVar.setGravity(1);
+        jKVar.setId(YM.UF);
+        RelativeLayout.LayoutParams layoutParams = new RelativeLayout.LayoutParams(-1, -2);
+        layoutParams.addRule(13);
+        czi.addView(jKVar, layoutParams);
+        ZMn zMn = new ZMn(context);
+        zMn.setId(YM.ixo);
+        jKVar.addView(zMn, new LinearLayout.LayoutParams(Lb.pFY(context, 80.0f), Lb.pFY(context, 80.0f)));
+        com.bytedance.sdk.openadsdk.core.jK.Ofk ofk = new com.bytedance.sdk.openadsdk.core.jK.Ofk(context);
+        ofk.setId(YM.OR);
+        ofk.setTextColor(Color.parseColor("#161823"));
+        ofk.setTextSize(2, 24.0f);
+        LinearLayout.LayoutParams layoutParams2 = new LinearLayout.LayoutParams(-2, -2);
+        layoutParams2.topMargin = Lb.pFY(context, 12.0f);
+        jKVar.addView(ofk, layoutParams2);
+        com.bytedance.sdk.openadsdk.core.jK.Ofk ofk2 = new com.bytedance.sdk.openadsdk.core.jK.Ofk(context);
+        ofk2.setId(YM.pst);
+        ofk2.setGravity(17);
+        ofk2.setTextColor(Color.parseColor("#80161823"));
+        ofk2.setTextSize(2, 16.0f);
+        ofk2.setTextAlignment(4);
+        LinearLayout.LayoutParams layoutParams3 = new LinearLayout.LayoutParams(-2, -2);
+        int iPFY = Lb.pFY(context, 60.0f);
+        layoutParams3.leftMargin = iPFY;
+        layoutParams3.rightMargin = iPFY;
+        layoutParams3.setMarginStart(iPFY);
+        layoutParams3.setMarginEnd(layoutParams3.rightMargin);
+        layoutParams3.topMargin = Lb.pFY(context, 8.0f);
+        jKVar.addView(ofk2, layoutParams3);
+        com.bytedance.sdk.openadsdk.core.jK.Ofk ofk3 = new com.bytedance.sdk.openadsdk.core.jK.Ofk(context);
+        ofk3.setId(YM.oD);
+        ofk3.setGravity(17);
+        ofk3.setTextColor(-1);
+        ofk3.setText(com.bytedance.sdk.component.utils.bwT.gb(context, "tt_video_mobile_go_detail"));
+        ofk3.setBackground(com.bytedance.sdk.openadsdk.utils.Is.gb(context, "tt_reward_video_download_btn_bg"));
+        LinearLayout.LayoutParams layoutParams4 = new LinearLayout.LayoutParams(Lb.pFY(context, 255.0f), Lb.pFY(context, 44.0f));
+        layoutParams4.topMargin = Lb.pFY(context, 32.0f);
+        jKVar.addView(ofk3, layoutParams4);
+        com.bytedance.sdk.openadsdk.core.jK.Ofk ofk4 = new com.bytedance.sdk.openadsdk.core.jK.Ofk(context);
+        ofk4.setId(YM.rpe);
+        ofk4.setGravity(17);
+        ofk4.setTextColor(ViewCompat.MEASURED_STATE_MASK);
+        ofk4.setText("Sorry,this AD fails to load...");
+        ofk4.setVisibility(8);
+        ofk4.setGravity(1);
+        RelativeLayout.LayoutParams layoutParams5 = new RelativeLayout.LayoutParams(-1, -2);
+        layoutParams5.addRule(13);
+        czi.addView(ofk4, layoutParams5);
+        View viewCreatePAGLogoViewByMaterial = PAGLogoView.createPAGLogoViewByMaterial(context, bwt);
+        viewCreatePAGLogoViewByMaterial.setId(YM.MW);
+        RelativeLayout.LayoutParams layoutParams6 = new RelativeLayout.LayoutParams(-2, Lb.pFY(context, 14.0f));
+        layoutParams6.addRule(12);
+        int iPFY2 = Lb.pFY(context, 16.0f);
+        layoutParams6.leftMargin = iPFY2;
+        layoutParams6.setMarginStart(iPFY2);
+        layoutParams6.bottomMargin = Lb.pFY(context, 20.0f);
+        czi.addView(viewCreatePAGLogoViewByMaterial, layoutParams6);
+    }
+
+    public static void gb(FrameLayout frameLayout) {
+        Context context = frameLayout.getContext();
+        View jKVar = new jK(context);
+        jKVar.setId(YM.Rct);
+        jKVar.setVisibility(8);
+        FrameLayout.LayoutParams layoutParams = new FrameLayout.LayoutParams(-1, -2);
+        layoutParams.gravity = 80;
+        frameLayout.addView(jKVar, layoutParams);
+        View jKVar2 = new com.bytedance.sdk.openadsdk.core.jK.jK(context);
+        jKVar2.setId(YM.Db);
+        jKVar2.setVisibility(8);
+        frameLayout.addView(jKVar2, new FrameLayout.LayoutParams(-1, -1));
+        View chk = new com.bytedance.sdk.component.id.cHk(context, true);
+        chk.setLayerType(2, null);
+        chk.setVisibility(4);
+        chk.setId(YM.pn);
+        frameLayout.addView(chk, new FrameLayout.LayoutParams(-1, -1));
+        View frameLayout2 = new FrameLayout(context);
+        frameLayout2.setId(YM.kf);
+        frameLayout2.setVisibility(4);
+        frameLayout.addView(frameLayout2, new FrameLayout.LayoutParams(-1, -1));
+        View chk2 = new com.bytedance.sdk.component.id.cHk(context, true);
+        chk2.setVisibility(8);
+        chk2.setId(YM.YM);
+        frameLayout.addView(chk2, new FrameLayout.LayoutParams(-1, -1));
+        frameLayout.addView(new RFEndCardBackUpLayout(context), new FrameLayout.LayoutParams(-1, -1));
+    }
+}

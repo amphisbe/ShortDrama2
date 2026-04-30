@@ -1,0 +1,13 @@
+package org.greenrobot.eclipse.jdt.internal.compiler.problem;
+
+import L1IIlli.IL;
+import p046LIIi.IL1Iii;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes6.dex */
+public class AbortMethod extends AbortType {
+    private static final long serialVersionUID = -1480267398969840003L;
+
+    public AbortMethod(IL il2, IL1Iii iL1Iii) {
+        super(il2, iL1Iii);
+    }
+}

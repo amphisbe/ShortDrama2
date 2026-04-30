@@ -1,0 +1,15 @@
+package com.inmobi.ads;
+
+import androidx.annotation.UiThread;
+import com.smartdigimkt.m6.a;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes9.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0010\u0000\n\u0000\n\u0002\u0010\u0002\n\u0002\b\u0002\bf\u0018\u00002\u00020\u0001J\b\u0010\u0002\u001a\u00020\u0003H'J\b\u0010\u0004\u001a\u00020\u0003H'¨\u0006\u0005"}, d2 = {"Lcom/inmobi/ads/PreloadManager;", "", a.r.v, "", "preload", "media_release"}, k = 1, mv = {1, 9, 0}, xi = 48)
+public interface PreloadManager {
+    @UiThread
+    void load();
+
+    @UiThread
+    void preload();
+}

@@ -1,0 +1,51 @@
+package com.google.android.gms.internal.cast;
+
+import androidx.annotation.VisibleForTesting;
+import com.google.android.gms.cast.internal.Logger;
+import com.google.android.gms.dynamic.IObjectWrapper;
+import com.google.android.gms.dynamic.ObjectWrapper;
+import java.util.Collections;
+import java.util.HashSet;
+import java.util.Iterator;
+import java.util.Set;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes5.dex */
+public final class zzaf extends com.google.android.gms.cast.framework.zzad {
+
+    @VisibleForTesting
+    public final Set zza = Collections.synchronizedSet(new HashSet());
+    private int zzd = zzb;
+    private static final Logger zzc = new Logger("AppVisibilityProxy");
+
+    @VisibleForTesting
+    static final int zzb = 1;
+
+    public final boolean zze() {
+        return this.zzd == 2;
+    }
+
+    @Override // com.google.android.gms.cast.framework.zzae
+    public final void zzc() {
+        zzc.i("onAppEnteredBackground", new Object[0]);
+        this.zzd = 2;
+        Iterator it = this.zza.iterator();
+        while (it.hasNext()) {
+            ((zzae) it.next()).zza();
+        }
+    }
+
+    @Override // com.google.android.gms.cast.framework.zzae
+    public final void zzd() {
+        zzc.i("onAppEnteredForeground", new Object[0]);
+        this.zzd = 1;
+        Iterator it = this.zza.iterator();
+        while (it.hasNext()) {
+            ((zzae) it.next()).zzb();
+        }
+    }
+
+    @Override // com.google.android.gms.cast.framework.zzae
+    public final IObjectWrapper zzb() {
+        return ObjectWrapper.wrap(this);
+    }
+}

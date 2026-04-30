@@ -1,0 +1,6 @@
+package androidx.transition;
+
+/* JADX INFO: renamed from: androidx.transition.lIi丨I, reason: invalid class name */
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes6.dex */
+public abstract /* synthetic */ class lIiI {
+}

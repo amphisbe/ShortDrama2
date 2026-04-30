@@ -1,0 +1,23 @@
+package com.novelah.net.request;
+
+import com.example.mvvm.baseNet.BaseRequest;
+import kotlin.Metadata;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes5.dex */
+@Metadata(d1 = {"\u0000\u0012\n\u0002\u0018\u0002\n\u0002\u0018\u0002\n\u0000\n\u0002\u0010\t\n\u0002\b\u0006\u0018\u00002\u00020\u0001B\u000f\u0012\u0006\u0010\u0002\u001a\u00020\u0003¢\u0006\u0004\b\u0004\u0010\u0005R\u001a\u0010\u0002\u001a\u00020\u0003X\u0086\u000e¢\u0006\u000e\n\u0000\u001a\u0004\b\u0006\u0010\u0007\"\u0004\b\b\u0010\u0005¨\u0006\t"}, d2 = {"Lcom/novelah/net/request/ChapterDownloadReq;", "Lcom/example/mvvm/baseNet/BaseRequest;", "chapterId", "", "<init>", "(J)V", "getChapterId", "()J", "setChapterId", "app_StoryMorphOnlineRelease"}, k = 1, mv = {2, 1, 0}, xi = 48)
+public final class ChapterDownloadReq extends BaseRequest {
+    private long chapterId;
+
+    public ChapterDownloadReq(long j) {
+        super("chapterDownload", "1.0");
+        this.chapterId = j;
+    }
+
+    public final long getChapterId() {
+        return this.chapterId;
+    }
+
+    public final void setChapterId(long j) {
+        this.chapterId = j;
+    }
+}

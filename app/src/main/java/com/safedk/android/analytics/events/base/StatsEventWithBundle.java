@@ -1,0 +1,45 @@
+package com.safedk.android.analytics.events.base;
+
+import android.util.Base64;
+import com.safedk.android.analytics.StatsCollector;
+import com.safedk.android.utils.Logger;
+import com.safedk.android.utils.n;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.io.Serializable;
+import java.util.zip.GZIPOutputStream;
+import org.json.JSONException;
+import org.json.JSONObject;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes.dex */
+public abstract class StatsEventWithBundle extends StatsEvent implements Serializable {
+    private static final String a = "CrashEvent";
+    private static final String b = "report";
+    protected static final String i = "metadata";
+    private JSONObject c;
+
+    public StatsEventWithBundle(String sdk, StatsCollector.EventType eventType, JSONObject report) {
+        super(sdk, eventType);
+        this.E = eventType;
+        this.C = sdk;
+        this.G = n.b(System.currentTimeMillis());
+        this.c = report;
+    }
+
+    public JSONObject f() throws JSONException, IOException {
+        JSONObject jSONObject = new JSONObject();
+        Logger.printFullVerboseLog(a, "report : ", this.c);
+        jSONObject.put("report", a(this.c.toString().replace("\\/", "/")));
+        return jSONObject;
+    }
+
+    private String a(String str) throws IOException {
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream(str.length());
+        GZIPOutputStream gZIPOutputStream = new GZIPOutputStream(byteArrayOutputStream);
+        gZIPOutputStream.write(str.getBytes());
+        gZIPOutputStream.close();
+        byte[] byteArray = byteArrayOutputStream.toByteArray();
+        byteArrayOutputStream.close();
+        return new String(Base64.encode(byteArray, 2));
+    }
+}

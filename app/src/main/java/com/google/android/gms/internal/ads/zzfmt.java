@@ -1,0 +1,60 @@
+package com.google.android.gms.internal.ads;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes3.dex */
+public final class zzfmt extends zzhwo implements zzhya {
+    private static final zzfmt zzd;
+    private static volatile zzhyh zze;
+    private long zza;
+    private long zzb;
+    private zzhxa zzc = zzhwo.zzbM();
+
+    @Override // com.google.android.gms.internal.ads.zzhwo
+    public final Object zzdh(zzhwn zzhwnVar, Object obj, Object obj2) {
+        zzhyh zzhwjVar;
+        int iOrdinal = zzhwnVar.ordinal();
+        if (iOrdinal == 0) {
+            return (byte) 1;
+        }
+        if (iOrdinal == 2) {
+            return zzhwo.zzbv(zzd, "\u0004\u0003\u0000\u0000\u0001\u0003\u0003\u0000\u0001\u0000\u0001\u0002\u0002\u0002\u0003Ț", new Object[]{"zza", "zzb", "zzc"});
+        }
+        if (iOrdinal == 3) {
+            return new zzfmt();
+        }
+        byte[] bArr = null;
+        if (iOrdinal == 4) {
+            return new zzfms(bArr);
+        }
+        if (iOrdinal == 5) {
+            return zzd;
+        }
+        if (iOrdinal != 6) {
+            throw null;
+        }
+        zzhyh zzhyhVar = zze;
+        if (zzhyhVar != null) {
+            return zzhyhVar;
+        }
+        synchronized (zzfmt.class) {
+            try {
+                zzhwjVar = zze;
+                if (zzhwjVar == null) {
+                    zzhwjVar = new zzhwj(zzd);
+                    zze = zzhwjVar;
+                }
+            } catch (Throwable th) {
+                throw th;
+            }
+        }
+        return zzhwjVar;
+    }
+
+    static {
+        zzfmt zzfmtVar = new zzfmt();
+        zzd = zzfmtVar;
+        zzhwo.zzbu(zzfmt.class, zzfmtVar);
+    }
+
+    private zzfmt() {
+    }
+}

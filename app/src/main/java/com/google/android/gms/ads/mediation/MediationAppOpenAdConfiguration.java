@@ -1,0 +1,14 @@
+package com.google.android.gms.ads.mediation;
+
+import android.content.Context;
+import android.location.Location;
+import android.os.Bundle;
+import androidx.annotation.NonNull;
+import androidx.annotation.Nullable;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes4.dex */
+public class MediationAppOpenAdConfiguration extends MediationAdConfiguration {
+    public MediationAppOpenAdConfiguration(@NonNull Context context, @NonNull String str, @NonNull Bundle bundle, @NonNull Bundle bundle2, boolean z, @Nullable Location location, int i, int i2, @Nullable String str2, @NonNull String str3) {
+        super(context, str, bundle, bundle2, z, location, i, i2, str2, str3);
+    }
+}

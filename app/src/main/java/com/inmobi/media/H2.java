@@ -1,0 +1,24 @@
+package com.inmobi.media;
+
+import kotlin.Unit;
+import kotlin.jvm.functions.Function1;
+import kotlin.jvm.internal.Intrinsics;
+import kotlin.jvm.internal.Lambda;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes9.dex */
+public final class H2 extends Lambda implements Function1 {
+    public static final H2 a = new H2();
+
+    public H2() {
+        super(1);
+    }
+
+    @Override // kotlin.jvm.functions.Function1
+    public final Object invoke(Object obj) {
+        C2158d2 it = (C2158d2) obj;
+        Intrinsics.checkNotNullParameter(it, "it");
+        Intrinsics.checkNotNullExpressionValue(O2.f(), "access$getTAG$cp(...)");
+        O2.d.set(false);
+        return Unit.INSTANCE;
+    }
+}

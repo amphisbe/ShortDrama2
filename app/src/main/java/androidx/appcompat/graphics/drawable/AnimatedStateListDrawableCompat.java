@@ -1,0 +1,551 @@
+package androidx.appcompat.graphics.drawable;
+
+import android.animation.ObjectAnimator;
+import android.animation.TimeInterpolator;
+import android.content.Context;
+import android.content.res.Resources;
+import android.content.res.TypedArray;
+import android.content.res.XmlResourceParser;
+import android.graphics.drawable.Animatable;
+import android.graphics.drawable.AnimationDrawable;
+import android.graphics.drawable.Drawable;
+import android.util.AttributeSet;
+import android.util.StateSet;
+import android.util.Xml;
+import androidx.appcompat.graphics.drawable.DrawableContainerCompat;
+import androidx.appcompat.graphics.drawable.StateListDrawableCompat;
+import androidx.appcompat.resources.Compatibility;
+import androidx.appcompat.resources.R;
+import androidx.appcompat.widget.ResourceManagerInternal;
+import androidx.collection.LongSparseArray;
+import androidx.collection.SparseArrayCompat;
+import androidx.core.content.res.TypedArrayUtils;
+import androidx.core.graphics.drawable.TintAwareDrawable;
+import androidx.core.util.ObjectsCompat;
+import androidx.vectordrawable.graphics.drawable.AnimatedVectorDrawableCompat;
+import androidx.vectordrawable.graphics.drawable.VectorDrawableCompat;
+import java.io.IOException;
+import org.xmlpull.v1.XmlPullParser;
+import org.xmlpull.v1.XmlPullParserException;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes.dex */
+public class AnimatedStateListDrawableCompat extends StateListDrawableCompat implements TintAwareDrawable {
+    private static final String ELEMENT_ITEM = "item";
+    private static final String ELEMENT_TRANSITION = "transition";
+    private static final String ITEM_MISSING_DRAWABLE_ERROR = ": <item> tag requires a 'drawable' attribute or child tag defining a drawable";
+    private static final String LOGTAG = "AnimatedStateListDrawableCompat";
+    private static final String TRANSITION_MISSING_DRAWABLE_ERROR = ": <transition> tag requires a 'drawable' attribute or child tag defining a drawable";
+    private static final String TRANSITION_MISSING_FROM_TO_ID = ": <transition> tag requires 'fromId' & 'toId' attributes";
+    private boolean mMutated;
+    private AnimatedStateListState mState;
+    private Transition mTransition;
+    private int mTransitionFromIndex;
+    private int mTransitionToIndex;
+
+    public static class AnimatableTransition extends Transition {
+        private final Animatable mA;
+
+        public AnimatableTransition(Animatable animatable) {
+            super();
+            this.mA = animatable;
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public void start() {
+            this.mA.start();
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public void stop() {
+            this.mA.stop();
+        }
+    }
+
+    public static class AnimatedStateListState extends StateListDrawableCompat.StateListState {
+        private static final long REVERSED_BIT = 4294967296L;
+        private static final long REVERSIBLE_FLAG_BIT = 8589934592L;
+        SparseArrayCompat<Integer> mStateIds;
+        LongSparseArray<Long> mTransitions;
+
+        private static long generateTransitionKey(int i, int i2) {
+            return ((long) i2) | (((long) i) << 32);
+        }
+
+        public int getKeyframeIdAt(int i) {
+            if (i < 0) {
+                return 0;
+            }
+            return this.mStateIds.get(i, 0).intValue();
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, android.graphics.drawable.Drawable.ConstantState
+        public Drawable newDrawable() {
+            return new AnimatedStateListDrawableCompat(this, null);
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, androidx.appcompat.graphics.drawable.DrawableContainerCompat.DrawableContainerState
+        public void mutate() {
+            this.mTransitions = this.mTransitions.m2913clone();
+            this.mStateIds = this.mStateIds.m2914clone();
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat.StateListState, android.graphics.drawable.Drawable.ConstantState
+        public Drawable newDrawable(Resources resources) {
+            return new AnimatedStateListDrawableCompat(this, resources);
+        }
+
+        public AnimatedStateListState(AnimatedStateListState animatedStateListState, AnimatedStateListDrawableCompat animatedStateListDrawableCompat, Resources resources) {
+            super(animatedStateListState, animatedStateListDrawableCompat, resources);
+            if (animatedStateListState != null) {
+                this.mTransitions = animatedStateListState.mTransitions;
+                this.mStateIds = animatedStateListState.mStateIds;
+            } else {
+                this.mTransitions = new LongSparseArray<>();
+                this.mStateIds = new SparseArrayCompat<>();
+            }
+        }
+
+        public int addStateSet(int[] iArr, Drawable drawable, int i) {
+            int iAddStateSet = super.addStateSet(iArr, drawable);
+            this.mStateIds.put(iAddStateSet, Integer.valueOf(i));
+            return iAddStateSet;
+        }
+
+        public int addTransition(int i, int i2, Drawable drawable, boolean z) {
+            long j;
+            int iAddChild = super.addChild(drawable);
+            long jGenerateTransitionKey = generateTransitionKey(i, i2);
+            if (z) {
+                j = REVERSIBLE_FLAG_BIT;
+            } else {
+                j = 0;
+            }
+            long j2 = iAddChild;
+            this.mTransitions.append(jGenerateTransitionKey, Long.valueOf(j2 | j));
+            if (z) {
+                this.mTransitions.append(generateTransitionKey(i2, i), Long.valueOf(REVERSED_BIT | j2 | j));
+            }
+            return iAddChild;
+        }
+
+        public int indexOfKeyframe(int[] iArr) {
+            int iIndexOfStateSet = super.indexOfStateSet(iArr);
+            if (iIndexOfStateSet >= 0) {
+                return iIndexOfStateSet;
+            }
+            return super.indexOfStateSet(StateSet.WILD_CARD);
+        }
+
+        public int indexOfTransition(int i, int i2) {
+            return (int) this.mTransitions.get(generateTransitionKey(i, i2), -1L).longValue();
+        }
+
+        public boolean isTransitionReversed(int i, int i2) {
+            if ((this.mTransitions.get(generateTransitionKey(i, i2), -1L).longValue() & REVERSED_BIT) != 0) {
+                return true;
+            }
+            return false;
+        }
+
+        public boolean transitionHasReversibleFlag(int i, int i2) {
+            if ((this.mTransitions.get(generateTransitionKey(i, i2), -1L).longValue() & REVERSIBLE_FLAG_BIT) != 0) {
+                return true;
+            }
+            return false;
+        }
+    }
+
+    public static class AnimatedVectorDrawableTransition extends Transition {
+        private final AnimatedVectorDrawableCompat mAvd;
+
+        public AnimatedVectorDrawableTransition(AnimatedVectorDrawableCompat animatedVectorDrawableCompat) {
+            super();
+            this.mAvd = animatedVectorDrawableCompat;
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public void start() {
+            this.mAvd.start();
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public void stop() {
+            this.mAvd.stop();
+        }
+    }
+
+    public static class AnimationDrawableTransition extends Transition {
+        private final ObjectAnimator mAnim;
+        private final boolean mHasReversibleFlag;
+
+        public AnimationDrawableTransition(AnimationDrawable animationDrawable, boolean z, boolean z2) {
+            super();
+            int numberOfFrames = animationDrawable.getNumberOfFrames();
+            int i = z ? numberOfFrames - 1 : 0;
+            int i2 = z ? 0 : numberOfFrames - 1;
+            FrameInterpolator frameInterpolator = new FrameInterpolator(animationDrawable, z);
+            ObjectAnimator objectAnimatorOfInt = ObjectAnimator.ofInt(animationDrawable, "currentIndex", i, i2);
+            Compatibility.Api18Impl.setAutoCancel(objectAnimatorOfInt, true);
+            objectAnimatorOfInt.setDuration(frameInterpolator.getTotalDuration());
+            objectAnimatorOfInt.setInterpolator(frameInterpolator);
+            this.mHasReversibleFlag = z2;
+            this.mAnim = objectAnimatorOfInt;
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public boolean canReverse() {
+            return this.mHasReversibleFlag;
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public void reverse() {
+            this.mAnim.reverse();
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public void start() {
+            this.mAnim.start();
+        }
+
+        @Override // androidx.appcompat.graphics.drawable.AnimatedStateListDrawableCompat.Transition
+        public void stop() {
+            this.mAnim.cancel();
+        }
+    }
+
+    public static class FrameInterpolator implements TimeInterpolator {
+        private int[] mFrameTimes;
+        private int mFrames;
+        private int mTotalDuration;
+
+        @Override // android.animation.TimeInterpolator
+        public float getInterpolation(float f) {
+            int i = (int) ((f * this.mTotalDuration) + 0.5f);
+            int i2 = this.mFrames;
+            int[] iArr = this.mFrameTimes;
+            int i3 = 0;
+            while (i3 < i2) {
+                int i4 = iArr[i3];
+                if (i < i4) {
+                    break;
+                }
+                i -= i4;
+                i3++;
+            }
+            return (i3 / i2) + (i3 < i2 ? i / this.mTotalDuration : 0.0f);
+        }
+
+        public int getTotalDuration() {
+            return this.mTotalDuration;
+        }
+
+        public FrameInterpolator(AnimationDrawable animationDrawable, boolean z) {
+            updateFrames(animationDrawable, z);
+        }
+
+        public int updateFrames(AnimationDrawable animationDrawable, boolean z) {
+            int numberOfFrames = animationDrawable.getNumberOfFrames();
+            this.mFrames = numberOfFrames;
+            int[] iArr = this.mFrameTimes;
+            if (iArr == null || iArr.length < numberOfFrames) {
+                this.mFrameTimes = new int[numberOfFrames];
+            }
+            int[] iArr2 = this.mFrameTimes;
+            int i = 0;
+            for (int i2 = 0; i2 < numberOfFrames; i2++) {
+                int duration = animationDrawable.getDuration(z ? (numberOfFrames - i2) - 1 : i2);
+                iArr2[i2] = duration;
+                i += duration;
+            }
+            this.mTotalDuration = i;
+            return i;
+        }
+    }
+
+    public static abstract class Transition {
+        private Transition() {
+        }
+
+        public boolean canReverse() {
+            return false;
+        }
+
+        public void reverse() {
+        }
+
+        public abstract void start();
+
+        public abstract void stop();
+    }
+
+    public AnimatedStateListDrawableCompat() {
+        this(null, null);
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    public boolean isStateful() {
+        return true;
+    }
+
+    public AnimatedStateListDrawableCompat(AnimatedStateListState animatedStateListState, Resources resources) {
+        super(null);
+        this.mTransitionToIndex = -1;
+        this.mTransitionFromIndex = -1;
+        setConstantState(new AnimatedStateListState(animatedStateListState, this, resources));
+        onStateChange(getState());
+        jumpToCurrentState();
+    }
+
+    private int parseItem(Context context, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
+        int next;
+        TypedArray typedArrayObtainAttributes = TypedArrayUtils.obtainAttributes(resources, theme, attributeSet, R.styleable.AnimatedStateListDrawableItem);
+        int resourceId = typedArrayObtainAttributes.getResourceId(R.styleable.AnimatedStateListDrawableItem_android_id, 0);
+        int resourceId2 = typedArrayObtainAttributes.getResourceId(R.styleable.AnimatedStateListDrawableItem_android_drawable, -1);
+        Drawable drawable = resourceId2 > 0 ? ResourceManagerInternal.get().getDrawable(context, resourceId2) : null;
+        typedArrayObtainAttributes.recycle();
+        int[] iArrExtractStateSet = extractStateSet(attributeSet);
+        if (drawable == null) {
+            do {
+                next = xmlPullParser.next();
+            } while (next == 4);
+            if (next != 2) {
+                throw new XmlPullParserException(xmlPullParser.getPositionDescription() + ITEM_MISSING_DRAWABLE_ERROR);
+            }
+            drawable = xmlPullParser.getName().equals("vector") ? VectorDrawableCompat.createFromXmlInner(resources, xmlPullParser, attributeSet, theme) : Compatibility.Api21Impl.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+        }
+        if (drawable != null) {
+            return this.mState.addStateSet(iArrExtractStateSet, drawable, resourceId);
+        }
+        throw new XmlPullParserException(xmlPullParser.getPositionDescription() + ITEM_MISSING_DRAWABLE_ERROR);
+    }
+
+    private int parseTransition(Context context, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
+        int next;
+        TypedArray typedArrayObtainAttributes = TypedArrayUtils.obtainAttributes(resources, theme, attributeSet, R.styleable.AnimatedStateListDrawableTransition);
+        int resourceId = typedArrayObtainAttributes.getResourceId(R.styleable.AnimatedStateListDrawableTransition_android_fromId, -1);
+        int resourceId2 = typedArrayObtainAttributes.getResourceId(R.styleable.AnimatedStateListDrawableTransition_android_toId, -1);
+        int resourceId3 = typedArrayObtainAttributes.getResourceId(R.styleable.AnimatedStateListDrawableTransition_android_drawable, -1);
+        Drawable drawable = resourceId3 > 0 ? ResourceManagerInternal.get().getDrawable(context, resourceId3) : null;
+        boolean z = typedArrayObtainAttributes.getBoolean(R.styleable.AnimatedStateListDrawableTransition_android_reversible, false);
+        typedArrayObtainAttributes.recycle();
+        if (drawable == null) {
+            do {
+                next = xmlPullParser.next();
+            } while (next == 4);
+            if (next != 2) {
+                throw new XmlPullParserException(xmlPullParser.getPositionDescription() + TRANSITION_MISSING_DRAWABLE_ERROR);
+            }
+            drawable = xmlPullParser.getName().equals("animated-vector") ? AnimatedVectorDrawableCompat.createFromXmlInner(context, resources, xmlPullParser, attributeSet, theme) : Compatibility.Api21Impl.createFromXmlInner(resources, xmlPullParser, attributeSet, theme);
+        }
+        if (drawable == null) {
+            throw new XmlPullParserException(xmlPullParser.getPositionDescription() + TRANSITION_MISSING_DRAWABLE_ERROR);
+        }
+        if (resourceId != -1 && resourceId2 != -1) {
+            return this.mState.addTransition(resourceId, resourceId2, drawable, z);
+        }
+        throw new XmlPullParserException(xmlPullParser.getPositionDescription() + TRANSITION_MISSING_FROM_TO_ID);
+    }
+
+    private boolean selectTransition(int i) {
+        int currentIndex;
+        int iIndexOfTransition;
+        Transition animatableTransition;
+        Transition transition = this.mTransition;
+        if (transition == null) {
+            currentIndex = getCurrentIndex();
+        } else {
+            if (i == this.mTransitionToIndex) {
+                return true;
+            }
+            if (i == this.mTransitionFromIndex && transition.canReverse()) {
+                transition.reverse();
+                this.mTransitionToIndex = this.mTransitionFromIndex;
+                this.mTransitionFromIndex = i;
+                return true;
+            }
+            currentIndex = this.mTransitionToIndex;
+            transition.stop();
+        }
+        this.mTransition = null;
+        this.mTransitionFromIndex = -1;
+        this.mTransitionToIndex = -1;
+        AnimatedStateListState animatedStateListState = this.mState;
+        int keyframeIdAt = animatedStateListState.getKeyframeIdAt(currentIndex);
+        int keyframeIdAt2 = animatedStateListState.getKeyframeIdAt(i);
+        if (keyframeIdAt2 == 0 || keyframeIdAt == 0 || (iIndexOfTransition = animatedStateListState.indexOfTransition(keyframeIdAt, keyframeIdAt2)) < 0) {
+            return false;
+        }
+        boolean zTransitionHasReversibleFlag = animatedStateListState.transitionHasReversibleFlag(keyframeIdAt, keyframeIdAt2);
+        selectDrawable(iIndexOfTransition);
+        Object current = getCurrent();
+        if (current instanceof AnimationDrawable) {
+            animatableTransition = new AnimationDrawableTransition((AnimationDrawable) current, animatedStateListState.isTransitionReversed(keyframeIdAt, keyframeIdAt2), zTransitionHasReversibleFlag);
+        } else {
+            if (!(current instanceof AnimatedVectorDrawableCompat)) {
+                if (current instanceof Animatable) {
+                    animatableTransition = new AnimatableTransition((Animatable) current);
+                }
+                return false;
+            }
+            animatableTransition = new AnimatedVectorDrawableTransition((AnimatedVectorDrawableCompat) current);
+        }
+        animatableTransition.start();
+        this.mTransition = animatableTransition;
+        this.mTransitionFromIndex = currentIndex;
+        this.mTransitionToIndex = i;
+        return true;
+    }
+
+    private void updateStateFromTypedArray(TypedArray typedArray) {
+        AnimatedStateListState animatedStateListState = this.mState;
+        animatedStateListState.mChangingConfigurations |= Compatibility.Api21Impl.getChangingConfigurations(typedArray);
+        animatedStateListState.setVariablePadding(typedArray.getBoolean(R.styleable.AnimatedStateListDrawableCompat_android_variablePadding, animatedStateListState.mVariablePadding));
+        animatedStateListState.setConstantSize(typedArray.getBoolean(R.styleable.AnimatedStateListDrawableCompat_android_constantSize, animatedStateListState.mConstantSize));
+        animatedStateListState.setEnterFadeDuration(typedArray.getInt(R.styleable.AnimatedStateListDrawableCompat_android_enterFadeDuration, animatedStateListState.mEnterFadeDuration));
+        animatedStateListState.setExitFadeDuration(typedArray.getInt(R.styleable.AnimatedStateListDrawableCompat_android_exitFadeDuration, animatedStateListState.mExitFadeDuration));
+        setDither(typedArray.getBoolean(R.styleable.AnimatedStateListDrawableCompat_android_dither, animatedStateListState.mDither));
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat
+    public void inflate(Context context, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
+        TypedArray typedArrayObtainAttributes = TypedArrayUtils.obtainAttributes(resources, theme, attributeSet, R.styleable.AnimatedStateListDrawableCompat);
+        setVisible(typedArrayObtainAttributes.getBoolean(R.styleable.AnimatedStateListDrawableCompat_android_visible, true), true);
+        updateStateFromTypedArray(typedArrayObtainAttributes);
+        updateDensity(resources);
+        typedArrayObtainAttributes.recycle();
+        inflateChildElements(context, resources, xmlPullParser, attributeSet, theme);
+        init();
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    public Drawable mutate() {
+        if (!this.mMutated && super.mutate() == this) {
+            this.mState.mutate();
+            this.mMutated = true;
+        }
+        return this;
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    public boolean onStateChange(int[] iArr) {
+        int iIndexOfKeyframe = this.mState.indexOfKeyframe(iArr);
+        boolean z = iIndexOfKeyframe != getCurrentIndex() && (selectTransition(iIndexOfKeyframe) || selectDrawable(iIndexOfKeyframe));
+        Drawable current = getCurrent();
+        return current != null ? current.setState(iArr) | z : z;
+    }
+
+    public static AnimatedStateListDrawableCompat create(Context context, int i, Resources.Theme theme) {
+        int next;
+        try {
+            Resources resources = context.getResources();
+            XmlResourceParser xml = resources.getXml(i);
+            AttributeSet attributeSetAsAttributeSet = Xml.asAttributeSet(xml);
+            do {
+                next = xml.next();
+                if (next == 2) {
+                    break;
+                }
+            } while (next != 1);
+            if (next == 2) {
+                return createFromXmlInner(context, resources, xml, attributeSetAsAttributeSet, theme);
+            }
+            throw new XmlPullParserException("No start tag found");
+        } catch (IOException | XmlPullParserException unused) {
+            return null;
+        }
+    }
+
+    public static AnimatedStateListDrawableCompat createFromXmlInner(Context context, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
+        String name = xmlPullParser.getName();
+        if (name.equals("animated-selector")) {
+            AnimatedStateListDrawableCompat animatedStateListDrawableCompat = new AnimatedStateListDrawableCompat();
+            animatedStateListDrawableCompat.inflate(context, resources, xmlPullParser, attributeSet, theme);
+            return animatedStateListDrawableCompat;
+        }
+        throw new XmlPullParserException(xmlPullParser.getPositionDescription() + ": invalid animated-selector tag " + name);
+    }
+
+    private void inflateChildElements(Context context, Resources resources, XmlPullParser xmlPullParser, AttributeSet attributeSet, Resources.Theme theme) throws XmlPullParserException, IOException {
+        int depth = xmlPullParser.getDepth() + 1;
+        while (true) {
+            int next = xmlPullParser.next();
+            if (next != 1) {
+                int depth2 = xmlPullParser.getDepth();
+                if (depth2 >= depth || next != 3) {
+                    if (next == 2 && depth2 <= depth) {
+                        if (xmlPullParser.getName().equals("item")) {
+                            parseItem(context, resources, xmlPullParser, attributeSet, theme);
+                        } else if (xmlPullParser.getName().equals(ELEMENT_TRANSITION)) {
+                            parseTransition(context, resources, xmlPullParser, attributeSet, theme);
+                        }
+                    }
+                } else {
+                    return;
+                }
+            } else {
+                return;
+            }
+        }
+    }
+
+    private void init() {
+        onStateChange(getState());
+    }
+
+    public void addState(int[] iArr, Drawable drawable, int i) {
+        ObjectsCompat.requireNonNull(drawable);
+        this.mState.addStateSet(iArr, drawable, i);
+        onStateChange(getState());
+    }
+
+    public <T extends Drawable & Animatable> void addTransition(int i, int i2, T t, boolean z) {
+        ObjectsCompat.requireNonNull(t);
+        this.mState.addTransition(i, i2, t, z);
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat
+    public void clearMutated() {
+        super.clearMutated();
+        this.mMutated = false;
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat
+    public AnimatedStateListState cloneConstantState() {
+        return new AnimatedStateListState(this.mState, this, null);
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    public void jumpToCurrentState() {
+        super.jumpToCurrentState();
+        Transition transition = this.mTransition;
+        if (transition != null) {
+            transition.stop();
+            this.mTransition = null;
+            selectDrawable(this.mTransitionToIndex);
+            this.mTransitionToIndex = -1;
+            this.mTransitionFromIndex = -1;
+        }
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.StateListDrawableCompat, androidx.appcompat.graphics.drawable.DrawableContainerCompat
+    public void setConstantState(DrawableContainerCompat.DrawableContainerState drawableContainerState) {
+        super.setConstantState(drawableContainerState);
+        if (drawableContainerState instanceof AnimatedStateListState) {
+            this.mState = (AnimatedStateListState) drawableContainerState;
+        }
+    }
+
+    @Override // androidx.appcompat.graphics.drawable.DrawableContainerCompat, android.graphics.drawable.Drawable
+    public boolean setVisible(boolean z, boolean z2) {
+        boolean visible = super.setVisible(z, z2);
+        Transition transition = this.mTransition;
+        if (transition != null && (visible || z2)) {
+            if (z) {
+                transition.start();
+                return visible;
+            }
+            jumpToCurrentState();
+        }
+        return visible;
+    }
+}

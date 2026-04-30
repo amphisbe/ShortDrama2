@@ -1,0 +1,53 @@
+package com.google.android.exoplayer2.source.mediaparser;
+
+import android.media.MediaParser$SeekableInputReader;
+import androidx.annotation.Nullable;
+import androidx.annotation.RequiresApi;
+import com.google.android.exoplayer2.upstream.DataReader;
+import com.google.android.exoplayer2.util.Util;
+import java.io.IOException;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes3.dex */
+@RequiresApi(30)
+public final class InputReaderAdapterV30 implements MediaParser$SeekableInputReader {
+    private long currentPosition;
+
+    @Nullable
+    private DataReader dataReader;
+    private long lastSeekPosition;
+    private long resourceLength;
+
+    public long getAndResetSeekPosition() {
+        long j = this.lastSeekPosition;
+        this.lastSeekPosition = -1L;
+        return j;
+    }
+
+    public long getLength() {
+        return this.resourceLength;
+    }
+
+    public long getPosition() {
+        return this.currentPosition;
+    }
+
+    public int read(byte[] bArr, int i, int i2) throws IOException {
+        int i3 = ((DataReader) Util.castNonNull(this.dataReader)).read(bArr, i, i2);
+        this.currentPosition += (long) i3;
+        return i3;
+    }
+
+    public void seekToPosition(long j) {
+        this.lastSeekPosition = j;
+    }
+
+    public void setCurrentPosition(long j) {
+        this.currentPosition = j;
+    }
+
+    public void setDataReader(DataReader dataReader, long j) {
+        this.dataReader = dataReader;
+        this.resourceLength = j;
+        this.lastSeekPosition = -1L;
+    }
+}

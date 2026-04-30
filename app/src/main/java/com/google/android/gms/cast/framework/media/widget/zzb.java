@@ -1,0 +1,27 @@
+package com.google.android.gms.cast.framework.media.widget;
+
+import androidx.annotation.Nullable;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes4.dex */
+public final class zzb {
+    public final int zza;
+    public final int zzb;
+    public final boolean zzc;
+
+    public zzb(int i, int i2, boolean z) {
+        this.zza = i;
+        this.zzb = i2;
+        this.zzc = z;
+    }
+
+    public final boolean equals(@Nullable Object obj) {
+        if (this == obj) {
+            return true;
+        }
+        return (obj instanceof zzb) && this.zza == ((zzb) obj).zza;
+    }
+
+    public final int hashCode() {
+        return Integer.valueOf(this.zza).hashCode();
+    }
+}

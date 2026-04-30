@@ -1,0 +1,29 @@
+package com.google.api;
+
+import com.google.protobuf.ByteString;
+import com.google.protobuf.iIlL1;
+import com.google.protobuf.iil1;
+import java.util.List;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes10.dex */
+public interface PageOrBuilder extends iIlL1 {
+    String getContent();
+
+    ByteString getContentBytes();
+
+    @Override // com.google.protobuf.iIlL1
+    /* synthetic */ iil1 getDefaultInstanceForType();
+
+    String getName();
+
+    ByteString getNameBytes();
+
+    Page getSubpages(int i);
+
+    int getSubpagesCount();
+
+    List<Page> getSubpagesList();
+
+    @Override // com.google.protobuf.iIlL1
+    /* synthetic */ boolean isInitialized();
+}

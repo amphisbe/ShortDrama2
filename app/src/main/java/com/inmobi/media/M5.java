@@ -1,0 +1,282 @@
+package com.inmobi.media;
+
+import android.app.Activity;
+import android.content.Context;
+import android.view.View;
+import android.view.ViewGroup;
+import com.iab.omid.library.inmobi.adsession.FriendlyObstructionPurpose;
+import java.lang.ref.WeakReference;
+import java.util.Map;
+import kotlin.jvm.internal.Intrinsics;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes11.dex */
+public final class M5 extends We {
+    public final T7 e;
+    public final C2137bf f;
+    public final InterfaceC2513z5 g;
+    public final String h;
+    public final WeakReference i;
+    public final Z7 j;
+
+    @Override // com.inmobi.media.Xe
+    public final View a(View view, ViewGroup parent, boolean z) {
+        Intrinsics.checkNotNullParameter(parent, "parent");
+        InterfaceC2513z5 interfaceC2513z5 = this.g;
+        if (interfaceC2513z5 != null) {
+            String TAG = this.h;
+            Intrinsics.checkNotNullExpressionValue(TAG, "TAG");
+            ((A5) interfaceC2513z5).c(TAG, "inflate view - deferred - " + z);
+        }
+        View viewB = this.f.b();
+        Context context = (Context) this.e.x.get();
+        if (viewB != null && context != null) {
+            this.j.a(context, viewB, this.e);
+        }
+        return this.f.a(view, parent, z);
+    }
+
+    /* JADX WARN: 'super' call moved to the top of the method (can break code semantics) */
+    public M5(Context context, T7 mAdContainer, C2137bf mViewableAd, InterfaceC2513z5 interfaceC2513z5) {
+        super(mAdContainer);
+        Intrinsics.checkNotNullParameter(context, "context");
+        Intrinsics.checkNotNullParameter(mAdContainer, "mAdContainer");
+        Intrinsics.checkNotNullParameter(mViewableAd, "mViewableAd");
+        this.e = mAdContainer;
+        this.f = mViewableAd;
+        this.g = interfaceC2513z5;
+        this.h = M5.class.getSimpleName();
+        this.i = new WeakReference(context);
+        this.j = new Z7((byte) 1, interfaceC2513z5);
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final View b() {
+        return this.f.b();
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final C2484x8 c() {
+        return this.f.b;
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final void e() {
+        InterfaceC2513z5 interfaceC2513z5 = this.g;
+        if (interfaceC2513z5 != null) {
+            String TAG = this.h;
+            Intrinsics.checkNotNullExpressionValue(TAG, "TAG");
+            ((A5) interfaceC2513z5).a(TAG, "stopTrackingForImpression");
+        }
+        try {
+            try {
+                Context context = (Context) this.i.get();
+                if (context != null) {
+                    InterfaceC2513z5 interfaceC2513z52 = this.g;
+                    if (interfaceC2513z52 != null) {
+                        String TAG2 = this.h;
+                        Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
+                        ((A5) interfaceC2513z52).a(TAG2, "stop tracking");
+                    }
+                    this.j.a(context, this.e);
+                }
+                this.f.getClass();
+            } catch (Exception e) {
+                InterfaceC2513z5 interfaceC2513z53 = this.g;
+                if (interfaceC2513z53 != null) {
+                    String TAG3 = this.h;
+                    Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
+                    ((A5) interfaceC2513z53).b(TAG3, "Exception in stopTrackingForImpression with message : " + e.getMessage());
+                }
+                S5 s5 = S5.a;
+                C2191f2 event = new C2191f2(e);
+                Intrinsics.checkNotNullParameter(event, "event");
+                S5.d.a(event);
+                this.f.getClass();
+            }
+        } catch (Throwable th) {
+            this.f.getClass();
+            throw th;
+        }
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final void a(View childView, FriendlyObstructionPurpose obstructionCode) {
+        Intrinsics.checkNotNullParameter(childView, "childView");
+        Intrinsics.checkNotNullParameter(obstructionCode, "obstructionCode");
+        this.f.getClass();
+        Intrinsics.checkNotNullParameter(childView, "childView");
+        Intrinsics.checkNotNullParameter(obstructionCode, "obstructionCode");
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final void a(View childView) {
+        Intrinsics.checkNotNullParameter(childView, "childView");
+        this.f.getClass();
+        Intrinsics.checkNotNullParameter(childView, "childView");
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final void a(Map map) {
+        InterfaceC2513z5 interfaceC2513z5 = this.g;
+        if (interfaceC2513z5 != null) {
+            String str = this.h;
+            StringBuilder sbA = H6.a(str, "TAG", "start tracking impression with ");
+            sbA.append(map != null ? Integer.valueOf(map.size()) : null);
+            sbA.append(" friendlyViews");
+            ((A5) interfaceC2513z5).a(str, sbA.toString());
+        }
+        try {
+            try {
+                Context context = (Context) this.i.get();
+                View viewB = this.f.b();
+                if (context != null && viewB != null && !this.e.t) {
+                    InterfaceC2513z5 interfaceC2513z52 = this.g;
+                    if (interfaceC2513z52 != null) {
+                        String TAG = this.h;
+                        Intrinsics.checkNotNullExpressionValue(TAG, "TAG");
+                        ((A5) interfaceC2513z52).a(TAG, "start tracking");
+                    }
+                    this.j.a(context, viewB, this.e, this.d.getViewability());
+                    Z7 z7 = this.j;
+                    T7 t7 = this.e;
+                    z7.a(context, viewB, t7, t7.i(), this.d.getViewability());
+                }
+                this.f.getClass();
+            } catch (Exception e) {
+                InterfaceC2513z5 interfaceC2513z53 = this.g;
+                if (interfaceC2513z53 != null) {
+                    String TAG2 = this.h;
+                    Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
+                    ((A5) interfaceC2513z53).b(TAG2, "Exception in startTrackingForImpression with message : " + e.getMessage());
+                }
+                S5 s5 = S5.a;
+                C2191f2 event = new C2191f2(e);
+                Intrinsics.checkNotNullParameter(event, "event");
+                S5.d.a(event);
+                this.f.getClass();
+            }
+        } catch (Throwable th) {
+            this.f.getClass();
+            throw th;
+        }
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final void a(byte b) {
+        InterfaceC2513z5 interfaceC2513z5 = this.g;
+        if (interfaceC2513z5 != null) {
+            String str = this.h;
+            ((A5) interfaceC2513z5).a(str, X8.a(str, "TAG", "onAdEvent - ", b));
+        }
+        this.f.getClass();
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final void a(Context context, byte b) {
+        C2137bf c2137bf;
+        Intrinsics.checkNotNullParameter(context, "context");
+        InterfaceC2513z5 interfaceC2513z5 = this.g;
+        if (interfaceC2513z5 != null) {
+            String str = this.h;
+            ((A5) interfaceC2513z5).a(str, X8.a(str, "TAG", "onActivityStateChanged - ", b));
+        }
+        try {
+            try {
+                if (b == 0) {
+                    Z7 z7 = this.j;
+                    z7.getClass();
+                    Intrinsics.checkNotNullParameter(context, "context");
+                    C2210g5 c2210g5 = (C2210g5) z7.d.get(context);
+                    if (c2210g5 != null) {
+                        Intrinsics.checkNotNullExpressionValue(c2210g5.d, "TAG");
+                        for (Map.Entry entry : c2210g5.a.entrySet()) {
+                            View view = (View) entry.getKey();
+                            C2178e5 c2178e5 = (C2178e5) entry.getValue();
+                            c2210g5.c.a(view, c2178e5.a, c2178e5.b);
+                        }
+                        if (!c2210g5.e.hasMessages(0)) {
+                            c2210g5.e.postDelayed(c2210g5.f, c2210g5.g);
+                        }
+                        c2210g5.c.f();
+                    }
+                } else if (b == 1) {
+                    Z7 z72 = this.j;
+                    z72.getClass();
+                    Intrinsics.checkNotNullParameter(context, "context");
+                    C2210g5 c2210g52 = (C2210g5) z72.d.get(context);
+                    if (c2210g52 != null) {
+                        Intrinsics.checkNotNullExpressionValue(c2210g52.d, "TAG");
+                        c2210g52.c.a();
+                        c2210g52.e.removeCallbacksAndMessages(null);
+                        c2210g52.b.clear();
+                    }
+                } else if (b == 2) {
+                    Z7 z73 = this.j;
+                    z73.getClass();
+                    Intrinsics.checkNotNullParameter(context, "context");
+                    InterfaceC2513z5 interfaceC2513z52 = z73.b;
+                    if (interfaceC2513z52 != null) {
+                        String TAG = z73.c;
+                        Intrinsics.checkNotNullExpressionValue(TAG, "TAG");
+                        ((A5) interfaceC2513z52).a(TAG, "Activity destroyed, removing impression tracker");
+                    }
+                    C2210g5 c2210g53 = (C2210g5) z73.d.remove(context);
+                    if (c2210g53 != null) {
+                        c2210g53.a.clear();
+                        c2210g53.b.clear();
+                        c2210g53.c.a();
+                        c2210g53.e.removeMessages(0);
+                        c2210g53.c.b();
+                    }
+                    if (context instanceof Activity) {
+                        z73.d.isEmpty();
+                    }
+                } else {
+                    InterfaceC2513z5 interfaceC2513z53 = this.g;
+                    if (interfaceC2513z53 != null) {
+                        String TAG2 = this.h;
+                        Intrinsics.checkNotNullExpressionValue(TAG2, "TAG");
+                        ((A5) interfaceC2513z53).b(TAG2, "UnHandled sate ( " + ((int) b) + " ) received in onActivityStateChanged()");
+                    }
+                }
+                c2137bf = this.f;
+            } catch (Exception e) {
+                InterfaceC2513z5 interfaceC2513z54 = this.g;
+                if (interfaceC2513z54 != null) {
+                    String TAG3 = this.h;
+                    Intrinsics.checkNotNullExpressionValue(TAG3, "TAG");
+                    ((A5) interfaceC2513z54).b(TAG3, "Exception in onActivityStateChanged with message : " + e.getMessage());
+                }
+                S5 s5 = S5.a;
+                C2191f2 event = new C2191f2(e);
+                Intrinsics.checkNotNullParameter(event, "event");
+                S5.d.a(event);
+                c2137bf = this.f;
+            }
+            c2137bf.getClass();
+            Intrinsics.checkNotNullParameter(context, "context");
+        } catch (Throwable th) {
+            this.f.getClass();
+            Intrinsics.checkNotNullParameter(context, "context");
+            throw th;
+        }
+    }
+
+    @Override // com.inmobi.media.Xe
+    public final void a() {
+        InterfaceC2513z5 interfaceC2513z5 = this.g;
+        if (interfaceC2513z5 != null) {
+            String TAG = this.h;
+            Intrinsics.checkNotNullExpressionValue(TAG, "TAG");
+            ((A5) interfaceC2513z5).a(TAG, "destroy");
+        }
+        Context context = (Context) this.e.x.get();
+        View viewB = this.f.b();
+        if (context != null && viewB != null) {
+            this.j.a(context, viewB, this.e);
+        }
+        super.a();
+        this.i.clear();
+        this.f.a();
+    }
+}

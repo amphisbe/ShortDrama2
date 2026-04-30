@@ -1,0 +1,12 @@
+package com.google.android.recaptcha.internal;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes5.dex */
+public final class zzna extends RuntimeException {
+    public zzna(zzlx zzlxVar) {
+        super("Message was missing required fields.  (Lite runtime could not determine which fields were missing).");
+    }
+
+    public final zzlc zza() {
+        return new zzlc(getMessage());
+    }
+}

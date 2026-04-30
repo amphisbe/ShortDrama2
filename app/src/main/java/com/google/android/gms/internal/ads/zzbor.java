@@ -1,0 +1,13 @@
+package com.google.android.gms.internal.ads;
+
+import android.os.IInterface;
+import android.os.RemoteException;
+
+/* JADX INFO: loaded from: d:\wangs\Desktop\apk\storymorph-apktodo.io\com.pointsculture.storymorph\classes2.dex */
+public interface zzbor extends IInterface {
+    void zze(zzbol zzbolVar) throws RemoteException;
+
+    void zzf(int i) throws RemoteException;
+
+    void zzg(com.google.android.gms.ads.internal.client.zze zzeVar) throws RemoteException;
+}
